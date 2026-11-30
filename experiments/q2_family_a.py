@@ -15,18 +15,38 @@ reaching the graph's own best achievable reward. That ceiling is computed exactl
 the oracle. Each graph is read against four reference points: random play and
 no-communication (both 0.5), the best a pure tracking code can do, and the oracle.
 
+Equal-ratio size series (added after the first run): A10 K4,4, A11 K5,5, A12 K6,6, run
+with GSG_Q2_CONDITIONS=A10,A11,A12 (or "all"); they join K2,2 and K3,3 in a size-trend test.
+
 Protocol
 --------
 Hyperparameters as in Question 1. The schedule scales with the size of the policy
 table the population must learn, E = m*2^n + n*2^m entries: epsilon decays over
 156.25*E episodes (2,500 on K_{2,2}). E is the same for K_{m,n} and K_{n,m}, so
-counterparts always get identical schedules. Greedy policies are read exactly every
-1/48 of training (global RNG saved and restored, so measuring never alters training).
+counterparts always get identical schedules. Greedy policies are read exactly at
+every snapshot (global RNG saved and restored, so measuring never alters training).
 Two thirds of the way through is the "primary" checkpoint, the analogue of episode
 4,000 of 6,000 in Question 1; the last third measures stability.
 
-Outputs (results/question2/family_a/ unless GSG_Q2_OUT is set)
---------------------------------------------------------------
+Two schedules (GSG_Q2_SCHEDULE):
+    converge (default)  cap of GSG_Q2_CAP (24) decay lengths, a snapshot every quarter
+                        decay; a run stops early once exploration is over and its policy
+                        has sat at the ceiling, unchanged, for 2 decay lengths. Output in
+                        results/question2/family_a_converge/.
+    fixed               the first cluster run (job 90153): 6x/8x/12x the decay length, 48
+                        snapshots, no early stop. Output in results/question2/family_a/;
+                        use it with --stage analyse to re-analyse that run.
+Every graph and variant is checked for convergence: the success share must stay within
+1 point of its final value over at least the last quarter of training.
+
+Families are read from the signallers the guessers actually use (a light whose removal
+changes no guess counts as silent). The first run's log counted every light.
+
+Saved models: models/<cond>/<variant>_seed<k>.pt holds every network's state_dict and the
+greedy policy tables (GSG_Q2_SAVE_MODELS=0 turns this off); load_models() rebuilds them.
+
+Outputs (results/question2/family_a_converge/ or family_a/, unless GSG_Q2_OUT is set)
+--------------------------------------------------------------------------------------
     runs.jsonl          checkpoint of every finished run; a restart resumes from it
     runs.csv            one row per run
     trajectories.csv    every change of convention or reward, per run
@@ -35,9 +55,14 @@ Outputs (results/question2/family_a/ unless GSG_Q2_OUT is set)
                         tables, action-response matrices (settled and during training)
     figures/summary/    cross-graph and counterpart comparisons
 
-Run:  python experiments/q2_family_a.py [--stage train|analyse|all]
-      env: GSG_Q2_SEEDS, GSG_Q2_SEED_START, GSG_Q2_CONDITIONS, GSG_Q2_VARIANTS,
-           GSG_Q2_SCALE, GSG_Q2_OUT, GSG_WORKERS, GSG_BLOCKS
+    models/<cond>/      trained networks (see above)
+
+Run:  python experiments/q2_family_a.py [--stage pilot|train|analyse|all]
+      pilot = time a short run per graph and variant, report peak memory, project the
+      cost of the full job (nothing is saved).
+      env: GSG_Q2_SCHEDULE, GSG_Q2_CAP, GSG_Q2_SEEDS, GSG_Q2_SEED_START, GSG_Q2_CONDITIONS,
+           GSG_Q2_VARIANTS, GSG_Q2_SCALE, GSG_Q2_OUT, GSG_Q2_SAVE_MODELS,
+           GSG_Q2_PILOT_EPISODES, GSG_WORKERS, GSG_BLOCKS
 """
 
 from __future__ import annotations
@@ -53,7 +78,7 @@ import sys
 import time
 import traceback
 from collections import Counter, defaultdict
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -127,12 +152,24 @@ ALL_CONDITIONS = [
     Condition("A6r", 4, 2, "inverse of A6", "A6"),
     Condition("A9", 3, 1, "signaller surplus", "A2"),
     Condition("A3r", 4, 1, "inverse of A3", "A3"),
+    # size series for equal-ratio graphs (rho = 1), added after the first cluster run:
+    # does failure grow with size when every signaller reaches every guesser?
+    Condition("A10", 4, 4, "size series with A4, A7", "A10"),
+    Condition("A11", 5, 5, "size series with A4, A7", "A11"),
+    Condition("A12", 6, 6, "size series with A4, A7", "A12"),
 ]
 BY_LABEL = {c.label: c for c in ALL_CONDITIONS}
+FIRST_RUN_LABELS = ["A3", "A2", "A1", "A6", "A5", "A4", "A7", "A8", "A1r", "A6r", "A9", "A3r"]
 SCALE_PAIRS = [("A1", "A6"), ("A1r", "A6r"), ("A4", "A7")]
+SIZE_SERIES = ["A4", "A7", "A10", "A11", "A12"]   # K2,2 ... K6,6
 
 _selected = os.environ.get("GSG_Q2_CONDITIONS")
-CONDITIONS = [BY_LABEL[x] for x in _selected.split(",")] if _selected else ALL_CONDITIONS
+if _selected == "all":
+    CONDITIONS = ALL_CONDITIONS
+elif _selected:
+    CONDITIONS = [BY_LABEL[x] for x in _selected.split(",")]
+else:
+    CONDITIONS = [BY_LABEL[x] for x in FIRST_RUN_LABELS]
 VARIANTS = os.environ.get("GSG_Q2_VARIANTS", "shared,two_brain,independent").split(",")
 NUM_SEEDS = int(os.environ.get("GSG_Q2_SEEDS", 100))
 SEED_START = int(os.environ.get("GSG_Q2_SEED_START", 0))
@@ -141,12 +178,34 @@ SCALE = float(os.environ.get("GSG_Q2_SCALE", 1.0))      # < 1 only for smoke tes
 WORKERS = int(os.environ.get("GSG_WORKERS") or os.environ.get("SLURM_CPUS_PER_TASK") or os.cpu_count() or 1)
 
 DECAY_PER_TABLE_ENTRY = 156.25        # 2,500 episodes on K_{2,2}
+
+# Two training schedules.
+#   "fixed"    : the first cluster run (job 90153). Total training is a fixed multiple of the
+#                epsilon-decay length, set from a pilot; 48 snapshots per run; no early stop.
+#                Use it to re-analyse that run's saved records.
+#   "converge" : train until converged, with a cap. A run stops early once exploration has
+#                ended and its greedy policy has sat at the oracle, unchanged, for STABLE_DECAYS
+#                decay lengths; runs that never get there train to the cap. Every graph gets the
+#                same cap as a multiple of its own decay length, so variants and mirror graphs
+#                are always compared on equal budgets. After a stop, the run's remaining
+#                snapshots are carried forward from its last one (flagged in runs.csv).
+SCHEDULE_MODE = os.environ.get("GSG_Q2_SCHEDULE", "converge")
+if SCHEDULE_MODE not in ("fixed", "converge"):
+    raise SystemExit(f"GSG_Q2_SCHEDULE must be 'fixed' or 'converge', not {SCHEDULE_MODE!r}")
 # Total training, as a multiple of the epsilon-decay length, by policy-table size.
 # Set from a pilot: the small graphs had settled by 2-4 decay lengths, K_{1,4} needed
 # about 6, and K_{2,4} had not fully reached its ceiling at 6.
 TRAIN_MULTIPLIER = {8: 6, 14: 6, 16: 6, 24: 8, 28: 8, 48: 12}
-SNAPSHOTS_PER_RUN = 48
-PRIMARY_SNAPSHOT = 32                 # 2/3 of training
+CAP_MULTIPLIER = int(os.environ.get("GSG_Q2_CAP", 24))   # converge: cap = 24 decay lengths
+SNAPSHOTS_PER_DECAY = 4                                  # converge: a snapshot every quarter decay
+STABLE_DECAYS = 2                                        # converge: stability window before a stop
+STABLE_SNAPSHOTS = STABLE_DECAYS * SNAPSHOTS_PER_DECAY
+SNAPSHOTS_PER_RUN = 48 if SCHEDULE_MODE == "fixed" else CAP_MULTIPLIER * SNAPSHOTS_PER_DECAY
+PRIMARY_SNAPSHOT = round(SNAPSHOTS_PER_RUN * 2 / 3)      # 2/3 of training (32 of 48)
+CONVERGED_TOLERANCE = 0.01            # success share within 1 point of its final value ...
+CONVERGED_TAIL = 0.25                 # ... over at least the last quarter of training
+SAVE_MODELS = os.environ.get("GSG_Q2_SAVE_MODELS", "1") != "0"
+PILOT_EPISODES = int(os.environ.get("GSG_Q2_PILOT_EPISODES", 5000))
 REPRO_SEEDS = 2                       # seeds per (graph, variant) re-run without instrumentation
 AR_WINDOWS = 4                        # action-response windows during training
 SNAPSHOT_DETAIL_SEEDS = 3             # seeds whose full policies are logged during training
@@ -160,7 +219,8 @@ ENUMERATE_LIMIT = 2 ** 25             # joint signaller rules; larger spaces are
 SAMPLE_CONVENTIONS = 2_000_000
 EPS = 1e-9
 
-OUT_DIR = os.environ.get("GSG_Q2_OUT") or os.path.join(HERE, "..", "results", "question2", "family_a")
+OUT_DIR = os.environ.get("GSG_Q2_OUT") or os.path.join(
+    HERE, "..", "results", "question2", "family_a" if SCHEDULE_MODE == "fixed" else "family_a_converge")
 FIG_DIR = os.path.join(OUT_DIR, "figures")
 
 ITEM_LETTER = {0: "C", 1: "D"}
@@ -170,7 +230,12 @@ FAMILIES = ["tracking", "XOR-type", "nonlinear", "partial tracking", "silent"]
 def schedule(cond: Condition):
     """(total_episodes, epsilon_decay_episodes, snapshot_every) for a condition."""
     decay = max(10, int(DECAY_PER_TABLE_ENTRY * cond.table_entries * SCALE))
-    every = max(1, decay * TRAIN_MULTIPLIER[cond.table_entries] // SNAPSHOTS_PER_RUN)
+    if SCHEDULE_MODE == "fixed":
+        if cond.table_entries not in TRAIN_MULTIPLIER:
+            raise SystemExit(f"{cond.label} {cond.name} has no fixed schedule; run it with GSG_Q2_SCHEDULE=converge")
+        every = max(1, decay * TRAIN_MULTIPLIER[cond.table_entries] // SNAPSHOTS_PER_RUN)
+    else:
+        every = max(1, decay // SNAPSHOTS_PER_DECAY)
     return every * SNAPSHOTS_PER_RUN, decay, every
 
 
@@ -301,8 +366,20 @@ def describe_rule(rule_id: int, k: int, prefix: str = "x") -> Rule:
     return Rule("other", support, f"other[{bits}]")
 
 
-def family_of(s_ids, m: int, n: int) -> str:
-    """Family of a joint signaller convention, defined for every K_{m,n}."""
+def effective_ids(s_ids, needed):
+    """The convention with every signaller the guessers can do without silenced
+    (its rule replaced by the constant 'always OFF')."""
+    return tuple(r if s in needed else 0 for s, r in enumerate(s_ids))
+
+
+def family_of(s_ids, m: int, n: int, needed=None) -> str:
+    """Family of a joint signaller convention, defined for every K_{m,n}.
+
+    With ``needed`` given, signallers outside it are treated as silent, so the
+    family describes the convention the guessers actually use. Without it, every
+    signaller counts, including lights nobody reads (the first run's labels)."""
+    if needed is not None:
+        s_ids = effective_ids(s_ids, needed)
     rules = [describe_rule(r, n) for r in s_ids]
     active = [r for r in rules if r.kind != "constant"]
     if not active:
@@ -358,15 +435,84 @@ def run_key(label, variant, seed, mode):
     return f"{label}|{variant}|{seed}|{mode}|{total}|{decay}"
 
 
+def ar_window(index: int, total: int, decay: int) -> int:
+    """Action-response window of a training episode. Fixed schedule: quarters of
+    training. Converge schedule (runs end at different times): first and second half
+    of exploration, the next decay length, and everything after."""
+    if SCHEDULE_MODE == "fixed":
+        return min(AR_WINDOWS - 1, index * AR_WINDOWS // total)
+    for w, edge in enumerate((decay // 2, decay, 2 * decay)):
+        if index < edge:
+            return w
+    return AR_WINDOWS - 1
+
+
+def ar_window_label(w: int, total: int, decay: int) -> str:
+    if SCHEDULE_MODE == "fixed":
+        return f"ep {w * total // AR_WINDOWS}-{(w + 1) * total // AR_WINDOWS}"
+    edges = [0, decay // 2, decay, 2 * decay]
+    return f"ep {edges[w]}-{edges[w + 1]}" if w < AR_WINDOWS - 1 else f"ep {edges[-1]}-end"
+
+
+def save_models(path, cond, variant, seed, episodes, signallers, guessers, s_ids, g_ids) -> None:
+    """Save every network of a trained population, plus its greedy policy tables.
+
+    File contents: ``networks`` maps a name to a state_dict (one entry per distinct
+    network: 1 for shared, 2 for two-brain, m + n for independent); ``agent_network``
+    maps "S0", "G1", ... to the network that agent uses; ``shapes`` gives
+    (input_dim, num_actions) to rebuild each one with ``SharedQNetwork(*shape)``.
+    ``s_ids``/``g_ids`` are the greedy policy integers used throughout the analysis.
+    See :func:`load_models`."""
+    networks, names, agent_network, shapes = {}, {}, {}, {}
+    for role, agents in (("S", signallers), ("G", guessers)):
+        for k in sorted(agents):
+            net = agents[k].network
+            if id(net) not in names:
+                name = f"net{len(names)}"
+                names[id(net)] = name
+                state = {key: value.detach().cpu().clone() for key, value in net.state_dict().items()}
+                networks[name] = state
+                weights = [v for key, v in state.items() if key.endswith("weight")]
+                shapes[name] = (int(weights[0].shape[1]), int(weights[-1].shape[0]))
+            agent_network[f"{role}{k}"] = names[id(net)]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    torch.save(dict(condition=cond.label, graph=cond.name, m=cond.m, n=cond.n, variant=variant, seed=seed,
+                    episodes=episodes, schedule=SCHEDULE_MODE, networks=networks, agent_network=agent_network,
+                    shapes=shapes, s_ids=[str(x) for x in s_ids], g_ids=[str(x) for x in g_ids]), path)
+
+
+def load_models(path):
+    """Rebuild the networks saved by :func:`save_models`. Returns ``(meta, nets)``
+    where ``nets`` maps "S0", "G1", ... to a SharedQNetwork in eval mode. The greedy
+    policy integers are ``[int(x) for x in meta["s_ids"]]`` (stored as text because
+    a K6,6 signaller's table needs 64 bits)."""
+    from gsg.agents.networks import SharedQNetwork
+    meta = torch.load(path, map_location="cpu", weights_only=False)
+    built = {}
+    for name, state in meta["networks"].items():
+        net = SharedQNetwork(*meta["shapes"][name])
+        net.load_state_dict(state)
+        net.eval()
+        built[name] = net
+    return meta, {agent: built[name] for agent, name in meta["agent_network"].items()}
+
+
+def model_path(label, variant, seed) -> str:
+    return os.path.join(OUT_DIR, "models", label, f"{variant}_seed{seed}.pt")
+
+
 def run_one(job):
-    """Train one population. ``job = (label, variant, seed, mode)``; mode "full" is
-    instrumented, mode "plain" has no instrumentation and exists to prove that the
-    instrumentation and the seeding leave the trained weights unchanged."""
-    label, variant, seed, mode = job
+    """Train one population. ``job = (label, variant, seed, mode[, episodes])``; mode
+    "full" is instrumented, mode "plain" has no instrumentation and exists to prove
+    that the instrumentation and the seeding leave the trained weights unchanged.
+    A plain re-run trains for ``episodes`` (the length its full run actually trained,
+    which under the converge schedule can be shorter than the cap)."""
+    label, variant, seed, mode = job[:4]
     torch.set_num_threads(1)
     t0 = time.time()
     cond = BY_LABEL[label]
     total, decay, every = schedule(cond)
+    ceil = ceiling(cond.m, cond.n)
     g = game(cond.m, cond.n)
     env = GraphSignallingParallelEnv(g.graph, seed=seed)
     edges = list(g.graph.edges)
@@ -385,24 +531,90 @@ def run_one(job):
             torch.set_rng_state(torch_state)
         snaps.append([episode, s_ids, g_ids, g.reward(s_ids, g_ids)])
 
+    def should_stop():
+        # converge schedule: exploration over, and the last STABLE_SNAPSHOTS snapshots
+        # (all taken after the end of epsilon decay) at the oracle with one fixed policy
+        if len(snaps) < STABLE_SNAPSHOTS or snaps[-STABLE_SNAPSHOTS][0] < decay:
+            return False
+        window = snaps[-STABLE_SNAPSHOTS:]
+        return all(x[3] >= ceil - EPS and x[1] == window[0][1] and x[2] == window[0][2] for x in window)
+
     def on_episode(index, record):
-        w = min(AR_WINDOWS - 1, index * AR_WINDOWS // total)
+        w = ar_window(index, total, decay)
         window_reward[w] += record.reward
         window_count[w] += 1
         for e, (s, x) in enumerate(edges):
             ar[w][e][2 * record.signals[s] + record.guesses[x]] += 1
 
-    kwargs = dict(num_episodes=total, epsilon_decay_episodes=decay, seed=seed)
+    episodes_wanted = job[4] if mode == "plain" and len(job) > 4 else total
+    kwargs = dict(num_episodes=episodes_wanted, epsilon_decay_episodes=decay, seed=seed)
     if mode == "full":
         kwargs.update(log_every=every, on_log=on_log, on_episode=on_episode)
+        if SCHEDULE_MODE == "converge":
+            kwargs.update(should_stop=should_stop)
     out = TRAINERS[variant](env, **kwargs)
-    signallers, guessers = out[-3], out[-2]
+    signallers, guessers, history = out[-3], out[-2], out[-1]
+    episodes = len(history.episode_rewards)
     result = dict(key=run_key(label, variant, seed, mode), label=label, variant=variant, seed=seed,
-                  mode=mode, weights=_weights_hash(signallers, guessers), seconds=time.time() - t0)
+                  mode=mode, weights=_weights_hash(signallers, guessers), seconds=time.time() - t0,
+                  episodes=episodes)
     if mode == "full":
         result.update(snaps=snaps, ar=ar,
-                      train_reward=[r / max(c, 1) for r, c in zip(window_reward, window_count)])
+                      train_reward=[r / c if c else None for r, c in zip(window_reward, window_count)])
+        if SAVE_MODELS:
+            save_models(model_path(label, variant, seed), cond, variant, seed, episodes,
+                        signallers, guessers, snaps[-1][1], snaps[-1][2])
     return result
+
+
+def run_pilot(job):
+    """Time a short training run and report peak memory (for sizing cluster jobs)."""
+    label, variant = job
+    torch.set_num_threads(1)
+    cond = BY_LABEL[label]
+    total, decay, _every = schedule(cond)
+    episodes = min(total, PILOT_EPISODES)
+    g = game(cond.m, cond.n)
+    env = GraphSignallingParallelEnv(g.graph, seed=0)
+    t0 = time.time()
+    TRAINERS[variant](env, num_episodes=episodes, epsilon_decay_episodes=decay, seed=0)
+    seconds = time.time() - t0
+    try:
+        import resource
+        peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024   # KB on Linux
+    except ImportError:                                                     # Windows
+        peak_mb = None
+    return dict(label=label, variant=variant, episodes=episodes, seconds=seconds, peak_mb=peak_mb)
+
+
+def pilot_stage() -> None:
+    """Measure seconds per episode and peak memory per worker for each selected graph
+    and variant, then project the cost of the full job."""
+    jobs = [(c.label, v) for c in CONDITIONS for v in VARIANTS]
+    print("=" * 78)
+    print(f"PILOT: up to {PILOT_EPISODES} episodes per (graph, variant), {WORKERS} workers, schedule {SCHEDULE_MODE}")
+    print("=" * 78, flush=True)
+    with ProcessPoolExecutor(max_workers=WORKERS) as pool:
+        results = list(pool.map(run_pilot, jobs))
+    grand_low = grand_high = 0.0
+    print(f"{'cond':5s}{'graph':7s}{'variant':13s}{'ms/ep':>8s}{'peak MB':>9s}{'decay':>9s}{'cap':>10s}"
+          f"{'one run at cap (h)':>20s}")
+    for c in CONDITIONS:
+        total, decay, _every = schedule(c)
+        for r in (x for x in results if x["label"] == c.label):
+            per_ep = r["seconds"] / r["episodes"]
+            low_eps = total if SCHEDULE_MODE == "fixed" else min(total, decay + STABLE_DECAYS * decay)
+            grand_low += per_ep * low_eps * NUM_SEEDS
+            grand_high += per_ep * total * NUM_SEEDS
+            mem = f"{r['peak_mb']:.0f}" if r["peak_mb"] is not None else "n/a"
+            print(f"{c.label:5s}{c.name:7s}{r['variant']:13s}{1000 * per_ep:8.2f}{mem:>9s}{decay:9d}{total:10d}"
+                  f"{per_ep * total / 3600:20.2f}")
+    print(f"\nprojected CPU time for {NUM_SEEDS} seeds per (graph, variant):")
+    print(f"  if every run stopped as early as possible : {grand_low / 3600:8.1f} CPU-hours "
+          f"= {grand_low / 3600 / WORKERS:.1f} h wall-clock on {WORKERS} workers")
+    print(f"  if every run trained to the cap           : {grand_high / 3600:8.1f} CPU-hours "
+          f"= {grand_high / 3600 / WORKERS:.1f} h wall-clock on {WORKERS} workers")
+    print("  (episodes slow down as the replay buffer fills, so treat the pilot's ms/episode as a lower bound)")
 
 
 def planned_jobs():
@@ -446,28 +658,54 @@ def train_stage() -> None:
     print("=" * 78, flush=True)
     if not jobs:
         return
+    if SCHEDULE_MODE == "converge":
+        print(f"converge schedule: cap {CAP_MULTIPLIER} decay lengths; a run stops once its policy has been at the "
+              f"oracle, unchanged, for {STABLE_DECAYS} decay lengths after exploration ended", flush=True)
     t0 = time.time()
     failures = 0
+    # A plain re-run must train exactly as long as its full run did, which under the
+    # converge schedule is only known once the full run has finished.
+    waiting, ready = {}, []
+    for j in jobs:
+        if j[3] == "full" or SCHEDULE_MODE == "fixed":
+            ready.append(j)
+            continue
+        full = done.get(run_key(j[0], j[1], j[2], "full"))
+        if full is not None:
+            ready.append(j + (full.get("episodes", schedule(BY_LABEL[j[0]])[0]),))
+        else:
+            waiting[(j[0], j[1], j[2])] = j
+    i = 0
     with ProcessPoolExecutor(max_workers=WORKERS) as pool, \
             open(os.path.join(OUT_DIR, "runs.jsonl"), "a", encoding="utf-8") as out:
-        futures = {pool.submit(run_one, j): j for j in jobs}
-        for i, future in enumerate(as_completed(futures), 1):
-            job = futures[future]
-            try:
-                rec = future.result()
-            except Exception:
-                failures += 1
-                print(f"  FAILED {job}\n{traceback.format_exc()}", flush=True)
-                continue
-            out.write(json.dumps(rec, separators=(",", ":")) + "\n")
-            out.flush()
-            if i % max(1, len(jobs) // 200) == 0 or i == len(jobs):
-                elapsed = time.time() - t0
-                reward = f"R={rec['snaps'][-1][3]:.3f}" if rec["mode"] == "full" else "plain re-run"
-                print(f"  [{i}/{len(jobs)}] {rec['label']} {rec['variant']} seed {rec['seed']} {reward} "
-                      f"({rec['seconds']:.0f}s)  elapsed {elapsed / 60:.1f} min, "
-                      f"about {elapsed / i * (len(jobs) - i) / 60:.0f} min left", flush=True)
+        futures = {pool.submit(run_one, j): j for j in ready}
+        while futures:
+            finished, _ = wait(futures, return_when=FIRST_COMPLETED)
+            for future in finished:
+                job = futures.pop(future)
+                i += 1
+                try:
+                    rec = future.result()
+                except Exception:
+                    failures += 1
+                    print(f"  FAILED {job}\n{traceback.format_exc()}", flush=True)
+                    continue
+                out.write(json.dumps(rec, separators=(",", ":")) + "\n")
+                out.flush()
+                follow = waiting.pop((rec["label"], rec["variant"], rec["seed"]), None) if rec["mode"] == "full" else None
+                if follow is not None:
+                    futures[pool.submit(run_one, follow + (rec["episodes"],))] = follow
+                report_progress(i, len(jobs), rec, t0)
     print(f"training finished in {(time.time() - t0) / 60:.1f} min, {failures} failed runs", flush=True)
+
+
+def report_progress(i, n_jobs, rec, t0) -> None:
+    if i % max(1, n_jobs // 200) == 0 or i == n_jobs:
+        elapsed = time.time() - t0
+        reward = f"R={rec['snaps'][-1][3]:.3f}" if rec["mode"] == "full" else "plain re-run"
+        print(f"  [{i}/{n_jobs}] {rec['label']} {rec['variant']} seed {rec['seed']} {reward} "
+              f"{rec.get('episodes', '?')} eps ({rec['seconds']:.0f}s)  elapsed {elapsed / 60:.1f} min, "
+              f"about {elapsed / i * (n_jobs - i) / 60:.0f} min left", flush=True)
 
 
 # --- per-run derived quantities ------------------------------------------
@@ -476,11 +714,18 @@ def train_stage() -> None:
 def derive(rec, cond: Condition, ceil: float) -> dict:
     g = game(cond.m, cond.n)
     total, decay, every = schedule(cond)
-    snaps = rec["snaps"]
+    snaps = [list(x) for x in rec["snaps"]]
+    played = len(snaps)
+    while len(snaps) < SNAPSHOTS_PER_RUN:          # stopped early: carry the last snapshot forward
+        last = snaps[-1]
+        snaps.append([last[0] + every, last[1], last[2], last[3]])
     final = snaps[-1]
     s_ids, g_ids, reward = final[1], final[2], final[3]
     success = reward >= ceil - EPS
     d = dict(rec)
+    d["snaps"] = snaps
+    d["episodes"] = rec.get("episodes", total)
+    d["stopped_early"] = played < SNAPSHOTS_PER_RUN
     primary = snaps[PRIMARY_SNAPSHOT - 1]
     d.update(s_ids=tuple(s_ids), g_ids=tuple(g_ids), reward=reward, success=success,
              success_primary=primary[3] >= ceil - EPS, reward_primary=primary[3],
@@ -514,8 +759,9 @@ def derive(rec, cond: Condition, ceil: float) -> dict:
     needed = g.needed_signallers(s_ids, g_ids)
     d["needed"] = needed
     d["effective"] = tuple(s_ids[s] if s in needed else None for s in range(cond.m))
-    d["family"] = family_of(s_ids, cond.m, cond.n)
-    d["signature"] = signature_of(s_ids, cond.n)
+    d["family"] = family_of(s_ids, cond.m, cond.n, needed)
+    d["family_all_signallers"] = family_of(s_ids, cond.m, cond.n)
+    d["signature"] = signature_of(effective_ids(s_ids, needed), cond.n)
     d["accuracies"] = g.accuracies(s_ids, g_ids)
     outcomes = g.outcomes(s_ids, g_ids)
     sinfo, ginfo = signaller_info_metrics(g.graph, outcomes), guesser_info_metrics(g.graph, outcomes)
@@ -549,9 +795,9 @@ def convention_space(cond: Condition, ceil: float, rng) -> dict:
     W = 2 ** n
     rules = 2 ** W
     total = rules ** m
+    if W > 32:        # rule ids no longer fit in int64; the space is only described structurally
+        return dict(total=total, enumerated=False, sampled=0, bands={}, n_optimal=None, families=None)
     enumerated = total <= ENUMERATE_LIMIT
-    X = np.array(game(m, n).worlds, dtype=bool)
-    world_index = np.arange(W, dtype=np.int64)
     target = int(round(ceil * n * W))
     counts, optimal_rows = Counter(), []
     drawn = total if enumerated else SAMPLE_CONVENTIONS
@@ -563,16 +809,7 @@ def convention_space(cond: Condition, ceil: float, rng) -> dict:
             R = np.stack([(index // rules ** s) % rules for s in range(m)], axis=1)
         else:
             R = rng.integers(0, rules, size=(size, m), dtype=np.int64)
-        M = np.zeros((size, W), dtype=np.int64)
-        for s in range(m):
-            M |= ((R[:, s, None] >> world_index) & 1) << s
-        correct = np.zeros(size, dtype=np.int64)
-        for message in range(2 ** m):
-            mask = M == message
-            in_cell = mask.sum(axis=1)
-            for g in range(n):
-                ones = (mask & X[:, g, None].T).sum(axis=1)
-                correct += np.maximum(ones, in_cell - ones)
+        correct = best_correct(R, m, n)
         values, freq = np.unique(correct, return_counts=True)
         for v, c in zip(values, freq):
             counts[int(v)] += int(c)
@@ -583,10 +820,45 @@ def convention_space(cond: Condition, ceil: float, rng) -> dict:
     if enumerated:
         rows = np.concatenate(optimal_rows)
         result["n_optimal"] = len(rows)
-        result["families"] = Counter(family_of([int(x) for x in row], m, n) for row in rows)
+        result["families_all_signallers"] = Counter(family_of([int(x) for x in row], m, n) for row in rows)
+        result["families"] = Counter(family_of([int(x) for x in row], m, n)
+                                     for row in silence_redundant(rows, m, n, target))
     else:
         result["n_optimal"], result["families"] = None, None
     return result
+
+
+def best_correct(R, m: int, n: int):
+    """Correct guesses (summed over guessers and worlds) of each joint signaller
+    convention in ``R`` (rows of rule ids), each paired with its best guessers."""
+    W = 2 ** n
+    X = np.array(game(m, n).worlds, dtype=bool)
+    world_index = np.arange(W, dtype=np.int64)
+    M = np.zeros((len(R), W), dtype=np.int64)
+    for s in range(m):
+        M |= ((R[:, s, None] >> world_index) & 1) << s
+    correct = np.zeros(len(R), dtype=np.int64)
+    for message in range(2 ** m):
+        mask = M == message
+        in_cell = mask.sum(axis=1)
+        for g in range(n):
+            ones = (mask & X[:, g, None].T).sum(axis=1)
+            correct += np.maximum(ones, in_cell - ones)
+    return correct
+
+
+def silence_redundant(rows, m: int, n: int, target: int):
+    """Optimal conventions with every signaller that is not needed silenced: going
+    through the signallers in order, a light is set to constant OFF if the convention
+    still reaches the ceiling (with best guessers) without it. Mirrors
+    Game.needed_signallers, which does the same for a trained run's own guessers."""
+    rows = rows.copy()
+    for s in range(m):
+        trial = rows.copy()
+        trial[:, s] = 0
+        ok = best_correct(trial, m, n) == target
+        rows[ok, s] = 0
+    return rows
 
 
 def verified_baselines(cond: Condition) -> dict:
@@ -702,6 +974,22 @@ def analyse_group(cond, name, runs, space, ceil, rng, verbose=True) -> dict:
     res["checkpoints"] = checkpoints
     P("     success by training stage : " + "  ".join(
         f"{int(round(f * total))} eps: {100 * v:.1f}%" for f, v in checkpoints.items()))
+    share = [sum(r["snaps"][i][3] >= ceil - EPS for r in runs) / N for i in range(SNAPSHOTS_PER_RUN)]
+    stable_from = SNAPSHOTS_PER_RUN - 1
+    while stable_from > 0 and abs(share[stable_from - 1] - share[-1]) <= CONVERGED_TOLERANCE + EPS:
+        stable_from -= 1
+    converged = stable_from <= (1 - CONVERGED_TAIL) * (SNAPSHOTS_PER_RUN - 1)
+    res["stable_from"], res["converged"] = (stable_from + 1) * every, converged
+    P(f"     convergence               : success share within {100 * CONVERGED_TOLERANCE:.0f} point of its final value "
+      f"from ep {(stable_from + 1) * every}; {'CONVERGED' if converged else 'NOT CONVERGED'} "
+      f"(needs the last {100 * CONVERGED_TAIL:.0f}% of training to be flat)")
+    summary(cond.label, name, "converged", int(converged), note=f"stable from ep {(stable_from + 1) * every}")
+    if SCHEDULE_MODE == "converge":
+        trained = [r["episodes"] for r in runs]
+        stopped = sum(r["stopped_early"] for r in runs)
+        P(f"     episodes trained          : median {np.median(trained):.0f} (range {min(trained)}-{max(trained)}); "
+          f"{stopped}/{N} runs stopped early at a stable optimum, {N - stopped} trained to the cap {total}")
+        summary(cond.label, name, "stopped_early_share", stopped / N, note=f"median episodes {np.median(trained):.0f}")
     summary(cond.label, name, "success_rate", k / N, wilson(k, N), note=f"{k}/{N}")
     summary(cond.label, name, "mean_reward", mean, (lo, hi))
     summary(cond.label, name, "share_of_achievable_gain", res["normalised"])
@@ -728,7 +1016,7 @@ def analyse_group(cond, name, runs, space, ceil, rng, verbose=True) -> dict:
         P(f"     exact convention last changes at            : median ep {q[1]:.0f} (IQR {q[0]:.0f}-{q[2]:.0f})")
     dyn = Counter(r["dynamics"] for r in runs)
     res["dynamics"] = dyn
-    P(f"     from {PRIMARY_SNAPSHOT * every} (2/3 of training) to the end: " + ", ".join(
+    P(f"     from {PRIMARY_SNAPSHOT * every} (2/3 of the full length) to the end: " + ", ".join(
         f"{key} {dyn[key]}" for key in ("held optimum", "left optimum", "escaped", "frozen", "oscillating", "drifting")
         if dyn[key]))
     win_changes = [r["changes_after_decay"] for r in wins]
@@ -845,8 +1133,8 @@ def analyse_condition(cond, by_variant, plain, rng) -> dict:
           f"{cond.m * cond.n} edges, rho = m/n = {cond.rho:.2f}"
           f"{'   (' + cond.note + ')' if cond.note else ''}\n# counterpart: {cond.counterpart} "
           f"{BY_LABEL[cond.counterpart].name}\n{'#' * 78}")
-    print(f"training: {total} episodes, epsilon 1.0 -> 0.05 over {decay}, snapshots every {every}, "
-          f"policy table entries {cond.table_entries}")
+    print(f"training: {total} episodes{' (cap)' if SCHEDULE_MODE == 'converge' else ''}, epsilon 1.0 -> 0.05 over "
+          f"{decay}, snapshots every {every}, policy table entries {cond.table_entries}")
 
     base = verified_baselines(cond)
     track = tracking_bound(cond.m, cond.n)
@@ -865,8 +1153,10 @@ def analyse_condition(cond, by_variant, plain, rng) -> dict:
     for value, count in sorted(space["bands"].items(), reverse=True):
         print(f"  R = {value:.4f}: {count:>12,}  ({100 * count / space['sampled']:.3f}%)")
     if space["n_optimal"] is not None:
-        print(f"  conventions reaching the ceiling: {space['n_optimal']:,}; by family: " + ", ".join(
-            f"{f} {c:,}" for f, c in space["families"].most_common()))
+        print(f"  conventions reaching the ceiling: {space['n_optimal']:,}; by family (unused lights silenced): "
+              + ", ".join(f"{f} {c:,}" for f, c in space["families"].most_common()))
+        print("  by family counting every light, as in the first run's log: " + ", ".join(
+            f"{f} {c:,}" for f, c in space["families_all_signallers"].most_common()))
     else:
         print("  conventions reaching the ceiling: too many joint rules to enumerate; "
               "learned conventions are classified structurally instead")
@@ -1003,6 +1293,29 @@ def cross_graph_report(all_results, rng) -> None:
             print(f"  {v:12s} success {100 * a['rate']:5.1f}% vs {100 * b['rate']:5.1f}% (Fisher p = {p:.3g}); "
                   f"gain realised {100 * a['normalised']:.1f}% vs {100 * b['normalised']:.1f}%")
 
+    series = [x for x in SIZE_SERIES if x in all_results]
+    if len(series) >= 2:
+        print(f"\n{'=' * 78}\nSIZE SERIES: EQUAL RATIO (rho = 1), MORE AGENTS\n{'=' * 78}")
+        print("  H0: success does not change with size. Test: correlation between a run's graph size n and its")
+        print("  success (0/1), compared with the same statistic after shuffling success across runs.")
+        for v in variants + ["POOLED"]:
+            sizes, wins = [], []
+            for x in series:
+                for r in all_results[x][v]["runs"]:
+                    sizes.append(BY_LABEL[x].n)
+                    wins.append(float(r["success"]))
+            rates = "  ".join(f"{BY_LABEL[x].name} {100 * all_results[x][v]['rate']:5.1f}%" for x in series)
+            if len(set(wins)) > 1:
+                sizes_a, wins_a = np.array(sizes, dtype=float), np.array(wins)
+                observed = float(np.corrcoef(sizes_a, wins_a)[0, 1])
+                hits = sum(abs(np.corrcoef(sizes_a, rng.permutation(wins_a))[0, 1]) >= abs(observed) - 1e-12
+                           for _ in range(PERM_SIMS))
+                p = (1 + hits) / (1 + PERM_SIMS)
+                print(f"  {v:12s} {rates}   trend r = {observed:+.3f}, permutation p = {p:.4f}")
+                summary("size_series", v, "success_trend_with_n", observed, p=p, note=" ".join(series))
+            else:
+                print(f"  {v:12s} {rates}   (no variation in success)")
+
     print(f"\n{'=' * 78}\nTRENDS ACROSS THE {len(conds)} GRAPHS (Spearman rank correlation, permutation p)\n{'=' * 78}")
     if len(conds) >= 4:
         predictors = {"ratio rho": [c.rho for c in conds], "edges m*n": [c.m * c.n for c in conds],
@@ -1030,7 +1343,7 @@ def write_csvs(all_runs) -> None:
                     "changes_after_decay", "dynamics", "family", "signature", "signaller_ids", "guesser_ids",
                     "effective_convention", "signaller_rules", "guesser_rules", "needed_signallers",
                     "guesser_accuracy", "channel_use", "entropy_reduction", "train_reward_by_quarter",
-                    "weights_sha256_16", "seconds"])
+                    "weights_sha256_16", "seconds", "family_all_signallers", "episodes_trained", "stopped_early"])
         for r in all_runs:
             c = BY_LABEL[r["label"]]
             ceil = ceiling(c.m, c.n)
@@ -1042,15 +1355,22 @@ def write_csvs(all_runs) -> None:
                         convention_text(r["s_ids"], c.n), guesser_text(r["g_ids"], c.m),
                         " ".join(f"S{s}" for s in r["needed"]), " ".join(f"{a:.4f}" for a in r["accuracies"]),
                         " ".join(f"{a:.4f}" for a in r["channel"]), " ".join(f"{a:.4f}" for a in r["entropy_reduction"]),
-                        " ".join(f"{a:.4f}" for a in r["train_reward"]), r["weights"], f"{r['seconds']:.1f}"])
+                        " ".join("nan" if a is None else f"{a:.4f}" for a in r["train_reward"]), r["weights"],
+                        f"{r['seconds']:.1f}", r["family_all_signallers"], r["episodes"], int(r["stopped_early"])])
     with open(os.path.join(OUT_DIR, "trajectories.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["condition", "graph", "variant", "seed", "episode", "signaller_ids", "exact_reward", "family"])
         for r in all_runs:
             c = BY_LABEL[r["label"]]
-            for e, s_ids, reward in trajectory_points(r):
+            g = game(c.m, c.n)
+            previous = None
+            for e, s_ids, g_ids, reward in r["snaps"]:
+                state = (tuple(s_ids), tuple(g_ids))
+                if state == previous:
+                    continue
+                previous = state
                 w.writerow([c.label, c.name, r["variant"], r["seed"], e, conv_str(s_ids), f"{reward:.6f}",
-                            family_of(s_ids, c.m, c.n)])
+                            family_of(s_ids, c.m, c.n, g.needed_signallers(s_ids, g_ids))])
     with open(os.path.join(OUT_DIR, "summary.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["condition", "variant", "metric", "value", "ci_low", "ci_high", "p_value", "note"])
@@ -1174,7 +1494,7 @@ def training_action_response_figure(c, rec, title, path):
     import matplotlib.pyplot as plt
     edges = list(game(c.m, c.n).graph.edges)
     fig, axes = plt.subplots(AR_WINDOWS, len(edges), figsize=(1.28 * len(edges) + 1.5, 1.28 * AR_WINDOWS + 1.0), squeeze=False)
-    total, _decay, _every = schedule(c)
+    total, decay, _every = schedule(c)
     im = None
     for w, window in enumerate(rec["ar"]):
         for e, counts in enumerate(window):
@@ -1191,8 +1511,7 @@ def training_action_response_figure(c, rec, title, path):
             ax.tick_params(length=0)
             if w == 0:
                 ax.set_title(f"S{edges[e][0]}→G{edges[e][1]}", fontsize=8, color=INK)
-        start, end = w * total // AR_WINDOWS, (w + 1) * total // AR_WINDOWS
-        axes[w][0].set_ylabel(f"ep {start}-{end}", fontsize=7, color=INK2)
+        axes[w][0].set_ylabel(ar_window_label(w, total, decay), fontsize=7, color=INK2)
     fig.suptitle(title, fontsize=9, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 0.94, 0.97))
     fig.colorbar(im, cax=fig.add_axes((0.95, 0.25, 0.012, 0.5)), label="% of training episodes")
@@ -1522,6 +1841,8 @@ def analyse_stage() -> None:
     print("  Families: tracking = every active light relays one item and as many items as possible are relayed;")
     print("  partial tracking = relays only, but fewer items; XOR-type = relays plus parity lights;")
     print("  nonlinear = at least one light combines items (AND/OR, majority, ...); silent = constant lights.")
+    print("  Families are read from the lights the guessers actually use: a light no guess depends on counts as")
+    print("  silent. (The first run's log counted every light, so a spare AND light made tracking 'nonlinear'.)")
     print("=" * 78, flush=True)
     for cond in CONDITIONS:
         by_variant, plain = {}, {}
@@ -1560,11 +1881,15 @@ def analyse_stage() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--stage", choices=("train", "analyse", "all"), default="all")
+    parser.add_argument("--stage", choices=("pilot", "train", "analyse", "all"), default="all")
     stage = parser.parse_args().stage
     t0 = time.time()
     print(f"seeds {SEED_START}..{SEED_START + NUM_SEEDS - 1}; conditions "
-          f"{' '.join(c.label for c in CONDITIONS)}; variants {' '.join(VARIANTS)}; scale {SCALE}", flush=True)
+          f"{' '.join(c.label for c in CONDITIONS)}; variants {' '.join(VARIANTS)}; scale {SCALE}; "
+          f"schedule {SCHEDULE_MODE}; output {os.path.normpath(OUT_DIR)}", flush=True)
+    if stage == "pilot":
+        pilot_stage()
+        return
     if stage in ("train", "all"):
         train_stage()
     if stage in ("analyse", "all"):

@@ -27,16 +27,27 @@
 #
 # Submit FROM the repo root:
 #   sbatch q2_family_a.sh
-# Options (environment variables):
+# Options (environment variables, e.g.  GSG_Q2_STAGE=pilot sbatch q2_family_a.sh):
+#   GSG_Q2_SCHEDULE=converge  (default) train until converged, cap GSG_Q2_CAP=24 decay lengths;
+#                             results in results/question2/family_a_converge/
+#   GSG_Q2_SCHEDULE=fixed     the first run's fixed budgets; results in results/question2/family_a/
 #   GSG_Q2_SEEDS=100          seeds per (graph, variant)
-#   GSG_Q2_CONDITIONS=A2,A9   only these graphs
+#   GSG_Q2_CONDITIONS=A2,A9   only these graphs; A10,A11,A12 = K4,4 K5,5 K6,6; "all" = all 15
+#   GSG_Q2_STAGE=pilot        time a short run per graph/variant and project the job's cost
 #   GSG_Q2_STAGE=analyse      redo the analysis and figures from saved runs, no training
+#   GSG_Q2_SAVE_MODELS=0      do not save trained networks (saved by default)
+#
+# Common commands:
+#   GSG_Q2_SCHEDULE=fixed GSG_Q2_STAGE=analyse sbatch q2_family_a.sh   # re-analyse job 90153
+#   sbatch q2_family_a.sh                                              # 12 graphs, converge
+#   GSG_Q2_CONDITIONS=A10,A11,A12 GSG_Q2_STAGE=pilot sbatch q2_family_a.sh
 #
 # Outputs:
 #   gsg_q2_family_a_<jobid>.log                     full log (SLURM)
 #   results/question2/logs/q2_family_a_<ts>.log     same log (tee)
-#   results/question2/family_a/runs.csv, trajectories.csv, summary.csv
-#   results/question2/family_a/figures/<condition>/ and figures/summary/
+#   results/question2/<dir>/runs.csv, trajectories.csv, summary.csv
+#   results/question2/<dir>/figures/<condition>/ and figures/summary/
+#   results/question2/<dir>/models/<condition>/<variant>_seed<k>.pt
 
 set -euo pipefail
 
@@ -88,11 +99,17 @@ echo "Repo root:    $REPO_ROOT"
 echo "Python:       $($PYTHON --version 2>&1) ($(command -v "$PYTHON" || echo "$PYTHON"))"
 echo "Workers:      $GSG_WORKERS"
 echo "Stage:        ${GSG_Q2_STAGE:-all}"
+echo "Schedule:     ${GSG_Q2_SCHEDULE:-converge}"
+echo "Conditions:   ${GSG_Q2_CONDITIONS:-first twelve}"
 echo "Run log:      $RUN_LOG"
 echo
 
 PYTHONUNBUFFERED=1 "$PYTHON" experiments/q2_family_a.py --stage "${GSG_Q2_STAGE:-all}" 2>&1 | tee "$RUN_LOG"
 
 echo
+if [ -n "${SLURM_JOB_ID:-}" ] && command -v sacct >/dev/null 2>&1; then
+    echo "Resource use so far (MaxRSS = peak memory of the largest process):"
+    sacct -j "$SLURM_JOB_ID" --format=JobID,Elapsed,TotalCPU,MaxRSS,ReqMem,AllocCPUS || true
+fi
 echo "Done at:      $(date)"
 echo "Full log:     $REPO_ROOT/$RUN_LOG"

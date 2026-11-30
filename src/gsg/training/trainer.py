@@ -159,6 +159,7 @@ def train_shared_iql(
     on_log: Optional[LogCallback] = None,
     on_episode: Optional[EpisodeCallback] = None,
     seed: Optional[int] = None,
+    should_stop: Optional[Callable[[], bool]] = None,
 ) -> tuple[SharedQNetwork, Dict[int, IQLSignaller], Dict[int, IQLGuesser], TrainingHistory]:
     """Train one shared-parameter IQL population on ``env``.
 
@@ -254,6 +255,11 @@ def train_shared_iql(
         if log_every and on_log is not None and episodes_so_far % log_every == 0:
             on_log(episodes_so_far, rewards_since_last_log, network, signaller_agents, guesser_agents)
             rewards_since_last_log = []
+            # Early stopping is only ever checked here, right after a log point,
+            # so a caller that does not log (or passes no should_stop) trains for
+            # exactly num_episodes, as before.
+            if should_stop is not None and should_stop():
+                break
 
     return network, signaller_agents, guesser_agents, history
 
@@ -279,6 +285,7 @@ def train_two_brain_iql(
     on_log: Optional[TwoBrainLogCallback] = None,
     on_episode: Optional[EpisodeCallback] = None,
     seed: Optional[int] = None,
+    should_stop: Optional[Callable[[], bool]] = None,
 ) -> tuple[SharedQNetwork, SharedQNetwork, Dict[int, TwoBrainIQLSignaller], Dict[int, TwoBrainIQLGuesser], TrainingHistory]:
     """Train a *two-brain* IQL population on ``env``: one network shared
     across all signallers, a separate network shared across all guessers.
@@ -380,6 +387,8 @@ def train_two_brain_iql(
                 signaller_agents, guesser_agents,
             )
             rewards_since_last_log = []
+            if should_stop is not None and should_stop():
+                break
 
     return signaller_network, guesser_network, signaller_agents, guesser_agents, history
 
@@ -409,6 +418,7 @@ def train_independent_iql(
     on_log: Optional[IndependentLogCallback] = None,
     on_episode: Optional[EpisodeCallback] = None,
     seed: Optional[int] = None,
+    should_stop: Optional[Callable[[], bool]] = None,
 ) -> tuple[
     Dict[int, SharedQNetwork], Dict[int, SharedQNetwork],
     Dict[int, IndependentIQLSignaller], Dict[int, IndependentIQLGuesser],
@@ -528,5 +538,7 @@ def train_independent_iql(
                 signaller_agents, guesser_agents,
             )
             rewards_since_last_log = []
+            if should_stop is not None and should_stop():
+                break
 
     return signaller_networks, guesser_networks, signaller_agents, guesser_agents, history
