@@ -1,0 +1,37 @@
+Started at:   Mon Nov 30 10:46:46 AM UTC 2026
+Repo root:    /home-mscluster/travhengani/Graph-Signalling-Game
+Python:       Python 3.13.5 (/home-mscluster/travhengani/miniconda3/bin/python3)
+Workers:      8
+Stage:        pilot
+Schedule:     converge
+Conditions:   A10,A11,A12
+Run log:      results/question2/logs/q2_family_a_20261130_104646.log
+
+seeds 0..99; conditions A10 A11 A12; variants shared two_brain independent; scale 1.0; schedule converge; output /home-mscluster/travhengani/Graph-Signalling-Game/results/question2/family_a_converge
+==============================================================================
+PILOT: up to 5000 episodes per (graph, variant), 8 workers, schedule converge
+==============================================================================
+cond graph  variant         ms/ep  peak MB    decay       cap  one run at cap (h)
+A10  K4,4   shared           4.37      463    20000    480000                0.58
+A10  K4,4   two_brain        5.27      464    20000    480000                0.70
+A10  K4,4   independent     10.58      465    20000    480000                1.41
+A11  K5,5   shared           4.36      473    50000   1200000                1.45
+A11  K5,5   two_brain        5.27      474    50000   1200000                1.76
+A11  K5,5   independent     12.57      477    50000   1200000                4.19
+A12  K6,6   shared           4.48      475   120000   2880000                3.58
+A12  K6,6   two_brain        5.27      481   120000   2880000                4.21
+A12  K6,6   independent     10.80      483   120000   2880000                8.64
+
+projected CPU time for 100 seeds per (graph, variant):
+  if every run stopped as early as possible :    331.7 CPU-hours = 41.5 h wall-clock on 8 workers
+  if every run trained to the cap           :   2653.2 CPU-hours = 331.7 h wall-clock on 8 workers
+  (episodes slow down as the replay buffer fills, so treat the pilot's ms/episode as a lower bound)
+
+Resource use so far (MaxRSS = peak memory of the largest process):
+JobID           Elapsed   TotalCPU     MaxRSS     ReqMem  AllocCPUS 
+------------ ---------- ---------- ---------- ---------- ---------- 
+97930          00:02:15   00:00:00               124000M         14 
+97930.batch    00:02:15   00:00:00                               14 
+97930.extern   00:02:15   00:00:00                               14 
+Done at:      Mon Nov 30 10:49:00 AM UTC 2026
+Full log:     /home-mscluster/travhengani/Graph-Signalling-Game/results/question2/logs/q2_family_a_20261130_104646.log
