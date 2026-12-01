@@ -1147,7 +1147,12 @@ def analyse_condition(cond, by_variant, plain, rng) -> dict:
     print("  oracle play (items > lights > guesses, ! = wrong): " + " | ".join(base["oracle_lines"]))
 
     space = convention_space(cond, ceil, rng)
-    how = "all enumerated" if space["enumerated"] else f"estimated from {space['sampled']:,} random conventions"
+    if space["enumerated"]:
+        how = "all enumerated"
+    elif space["sampled"]:
+        how = f"estimated from {space['sampled']:,} random conventions"
+    else:
+        how = "too large to sample: rule ids exceed 64 bits"
     print(f"\nCONVENTION SPACE: {space['total']:,} joint signaller conventions ({how}), "
           f"each scored with its best possible guessers")
     for value, count in sorted(space["bands"].items(), reverse=True):
