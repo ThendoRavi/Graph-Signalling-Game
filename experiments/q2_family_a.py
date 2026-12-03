@@ -711,6 +711,19 @@ def report_progress(i, n_jobs, rec, t0) -> None:
 # --- per-run derived quantities ------------------------------------------
 
 
+def snapshot_problem(rec) -> str:
+    """Why a saved run's snapshots cannot be analysed ('' if they can). Each snapshot
+    must be [episode, signaller ids, guesser ids, reward]."""
+    snaps = rec.get("snaps")
+    if not isinstance(snaps, list) or not snaps:
+        return f"no snapshots (snaps is {type(snaps).__name__}, length {len(snaps) if isinstance(snaps, list) else '-'})"
+    for i, x in enumerate(snaps):
+        if not (isinstance(x, list) and len(x) == 4 and isinstance(x[0], int) and isinstance(x[1], list)
+                and isinstance(x[2], list) and isinstance(x[3], (int, float))):
+            return f"snapshot {i} of {len(snaps)} has the wrong shape: {repr(x)[:160]}"
+    return ""
+
+
 def derive(rec, cond: Condition, ceil: float) -> dict:
     g = game(cond.m, cond.n)
     total, decay, every = schedule(cond)
@@ -1836,6 +1849,7 @@ def analyse_stage() -> None:
     import matplotlib
     matplotlib.use("Agg")
     records = load_records()
+    malformed = []
     rng = np.random.default_rng(STATS_SEED)
     all_results, all_runs = {}, []
     print("\n" + "=" * 78)
@@ -1856,6 +1870,11 @@ def analyse_stage() -> None:
             for seed in range(SEED_START, SEED_START + NUM_SEEDS):
                 rec = records.get(run_key(cond.label, variant, seed, "full"))
                 if rec is not None:
+                    problem = snapshot_problem(rec)
+                    if problem:
+                        malformed.append(rec.get("key", "?"))
+                        print(f"  WARNING: skipping {rec.get('key', '?')}: {problem}", flush=True)
+                        continue
                     runs.append(derive(rec, cond, ceiling(cond.m, cond.n)))
                 other = records.get(run_key(cond.label, variant, seed, "plain"))
                 if other is not None:
@@ -1879,6 +1898,9 @@ def analyse_stage() -> None:
     same = sum(r["repro"][0] for r in all_results.values())
     checked = sum(r["repro"][1] for r in all_results.values())
     print(f"\nREPRODUCIBILITY: {same}/{checked} uninstrumented re-runs matched bit for bit")
+    if malformed:
+        print(f"\nMALFORMED RECORDS SKIPPED: {len(malformed)} ({', '.join(malformed[:20])}"
+              f"{', ...' if len(malformed) > 20 else ''}); delete their lines from runs.jsonl and resubmit to retrain them")
     write_csvs(all_runs)
     safely("summary figures", summary_figures, all_results)
     print(f"\ntables in  : {os.path.normpath(OUT_DIR)}\nfigures in : {os.path.normpath(FIG_DIR)}", flush=True)
