@@ -1,0 +1,301 @@
+Started at:   Tue Dec  1 11:34:51 AM UTC 2026
+Repo root:    /home-mscluster/travhengani/Graph-Signalling-Game
+Python:       Python 3.13.5 (/home-mscluster/travhengani/miniconda3/bin/python3)
+Workers:      14
+Stage:        all
+Schedule:     converge
+Conditions:   A10,A11,A12
+Run log:      results/question2/logs/q2_family_a_20261201_113451.log
+
+seeds 0..29; conditions A10 A11 A12; variants shared two_brain independent; scale 1.0; schedule converge; output results/question2/family_a_converge_size
+==============================================================================
+TRAINING: 288 runs to do, 0 already finished, 14 workers
+cond graph     rho  table  episodes   decay  snapshot  ceiling
+A10  K4,4     1.00    128    480000   20000      5000   1.0000
+A11  K5,5     1.00    320   1200000   50000     12500   1.0000
+A12  K6,6     1.00    768   2880000  120000     30000   1.0000
+==============================================================================
+converge schedule: cap 24 decay lengths; a run stops once its policy has been at the oracle, unchanged, for 2 decay lengths after exploration ended
+  [1/288] A10 shared seed 0 R=1.000 55000 eps (109s)  elapsed 1.8 min, about 522 min left
+  [2/288] A10 shared seed 1 R=1.000 55000 eps (113s)  elapsed 1.9 min, about 269 min left
+  [3/288] A10 two_brain seed 1 R=1.000 70000 eps (207s)  elapsed 3.4 min, about 328 min left
+  [4/288] A11 shared seed 0 R=1.000 137500 eps (291s)  elapsed 4.9 min, about 345 min left
+  [5/288] A11 shared seed 1 R=1.000 200000 eps (428s)  elapsed 7.1 min, about 403 min left
+  [6/288] A11 two_brain seed 1 R=1.000 150000 eps (471s)  elapsed 7.9 min, about 369 min left
+  [7/288] A10 shared seed 2 R=1.000 60000 eps (113s)  elapsed 9.0 min, about 362 min left
+  [8/288] A12 shared seed 0 R=1.000 330000 eps (773s)  elapsed 12.9 min, about 451 min left
+  [9/288] A10 two_brain seed 2 R=1.000 120000 eps (355s)  elapsed 13.8 min, about 427 min left
+  [10/288] A11 shared seed 2 R=1.000 175000 eps (373s)  elapsed 19.1 min, about 531 min left
+  [11/288] A12 two_brain seed 0 R=1.000 360000 eps (1195s)  elapsed 19.9 min, about 502 min left
+  [12/288] A11 two_brain seed 2 R=1.000 137500 eps (423s)  elapsed 20.8 min, about 479 min left
+  [13/288] A12 two_brain seed 1 R=1.000 330000 eps (1093s)  elapsed 21.7 min, about 458 min left
+  [14/288] A10 two_brain seed 0 R=0.984 480000 eps (1478s)  elapsed 24.6 min, about 482 min left
+  [15/288] A10 shared seed 3 R=1.000 80000 eps (155s)  elapsed 27.2 min, about 495 min left
+  [16/288] A10 independent seed 0 R=1.000 205000 eps (2069s)  elapsed 34.5 min, about 587 min left
+  [17/288] A10 two_brain seed 3 R=1.000 160000 eps (478s)  elapsed 35.2 min, about 561 min left
+  [18/288] A12 two_brain seed 2 R=1.000 330000 eps (1085s)  elapsed 38.9 min, about 584 min left
+  [19/288] A11 shared seed 3 R=1.000 162500 eps (345s)  elapsed 41.0 min, about 580 min left
+  [20/288] A11 two_brain seed 3 R=1.000 137500 eps (429s)  elapsed 46.1 min, about 617 min left
+  [21/288] A10 independent seed 3 R=1.000 140000 eps (1390s)  elapsed 57.7 min, about 733 min left
+  [22/288] A12 shared seed 3 R=1.000 330000 eps (763s)  elapsed 58.8 min, about 711 min left
+  [23/288] A11 two_brain seed 0 R=0.994 1200000 eps (3950s)  elapsed 65.8 min, about 759 min left
+  [24/288] A10 shared seed 4 R=1.000 70000 eps (135s)  elapsed 68.1 min, about 749 min left
+  [25/288] A12 two_brain seed 3 R=1.000 330000 eps (1088s)  elapsed 75.8 min, about 798 min left
+  [26/288] A10 independent seed 1 R=0.984 480000 eps (4936s)  elapsed 82.3 min, about 829 min left
+  [27/288] A10 independent seed 2 R=1.000 430000 eps (4405s)  elapsed 82.4 min, about 797 min left
+  [28/288] A11 shared seed 4 R=1.000 150000 eps (315s)  elapsed 87.5 min, about 813 min left
+  [29/288] A10 two_brain seed 4 R=0.984 480000 eps (1486s)  elapsed 92.9 min, about 829 min left
+  [30/288] A12 shared seed 4 R=1.000 330000 eps (770s)  elapsed 105.7 min, about 909 min left
+  [31/288] A12 shared seed 1 R=0.656 2880000 eps (7276s)  elapsed 123.2 min, about 1021 min left
+  [32/288] A12 two_brain seed 4 R=1.000 360000 eps (1192s)  elapsed 125.6 min, about 1005 min left
+  [33/288] A10 shared seed 5 R=1.000 65000 eps (124s)  elapsed 127.7 min, about 986 min left
+  [34/288] A10 two_brain seed 5 R=1.000 70000 eps (202s)  elapsed 131.0 min, about 979 min left
+  [35/288] A10 independent seed 4 R=1.000 340000 eps (3530s)  elapsed 134.7 min, about 973 min left
+  [36/288] A11 shared seed 5 R=1.000 137500 eps (290s)  elapsed 139.5 min, about 976 min left
+  [37/288] A12 shared seed 2 R=0.885 2880000 eps (7300s)  elapsed 141.6 min, about 961 min left
+  [38/288] A11 two_brain seed 4 R=0.994 1200000 eps (3943s)  elapsed 148.2 min, about 975 min left
+  [39/288] A11 two_brain seed 5 R=0.988 1200000 eps (4023s)  elapsed 206.5 min, about 1319 min left
+  [40/288] A10 independent seed 5 R=0.969 480000 eps (4898s)  elapsed 212.7 min, about 1318 min left
+  [41/288] A11 independent seed 0 R=0.981 1200000 eps (15551s)  elapsed 259.2 min, about 1562 min left
+  [42/288] A11 independent seed 1 R=0.981 1200000 eps (15550s)  elapsed 261.0 min, about 1529 min left
+  [43/288] A10 shared seed 6 R=1.000 65000 eps (124s)  elapsed 261.3 min, about 1489 min left
+  [44/288] A10 two_brain seed 6 R=1.000 60000 eps (170s)  elapsed 263.8 min, about 1463 min left
+  [45/288] A11 shared seed 6 R=1.000 137500 eps (288s)  elapsed 268.6 min, about 1451 min left
+  [46/288] A12 shared seed 5 R=0.656 2880000 eps (7274s)  elapsed 269.4 min, about 1417 min left
+  [47/288] A11 independent seed 2 R=0.988 1200000 eps (15745s)  elapsed 281.5 min, about 1444 min left
+  [48/288] A11 two_brain seed 6 R=1.000 325000 eps (1041s)  elapsed 286.0 min, about 1430 min left
+  [49/288] A11 independent seed 3 R=0.981 1200000 eps (15627s)  elapsed 301.4 min, about 1470 min left
+  [50/288] A12 two_brain seed 6 R=1.000 330000 eps (1084s)  elapsed 304.1 min, about 1447 min left
+  [51/288] A10 shared seed 7 R=1.000 220000 eps (443s)  elapsed 311.5 min, about 1447 min left
+  [52/288] A10 two_brain seed 7 R=1.000 65000 eps (185s)  elapsed 314.5 min, about 1428 min left
+  [53/288] A10 independent seed 7 R=1.000 150000 eps (1494s)  elapsed 339.5 min, about 1505 min left
+  [54/288] A10 independent seed 6 R=0.984 480000 eps (4931s)  elapsed 343.5 min, about 1488 min left
+  [55/288] A11 shared seed 7 R=1.000 150000 eps (318s)  elapsed 344.8 min, about 1461 min left
+  [56/288] A11 independent seed 4 R=0.994 1200000 eps (15812s)  elapsed 351.1 min, about 1455 min left
+  [57/288] A11 two_brain seed 7 R=1.000 175000 eps (548s)  elapsed 352.6 min, about 1429 min left
+  [58/288] A12 two_brain seed 7 R=1.000 360000 eps (1191s)  elapsed 372.5 min, about 1477 min left
+  [59/288] A12 two_brain seed 5 R=0.987 2880000 eps (10203s)  elapsed 376.6 min, about 1462 min left
+  [60/288] A10 shared seed 8 R=0.984 480000 eps (1000s)  elapsed 393.3 min, about 1494 min left
+  [61/288] A12 shared seed 6 R=0.656 2880000 eps (7305s)  elapsed 403.3 min, about 1501 min left
+  [62/288] A11 independent seed 5 R=0.988 1200000 eps (15747s)  elapsed 404.1 min, about 1473 min left
+  [63/288] A11 shared seed 8 R=1.000 137500 eps (289s)  elapsed 408.9 min, about 1460 min left
+  [64/288] A10 two_brain seed 8 R=0.984 480000 eps (1498s)  elapsed 418.3 min, about 1464 min left
+  [65/288] A10 independent seed 8 R=1.000 150000 eps (1504s)  elapsed 428.4 min, about 1470 min left
+  [66/288] A11 two_brain seed 8 R=1.000 575000 eps (1888s)  elapsed 440.4 min, about 1481 min left
+  [67/288] A12 shared seed 7 R=0.721 2880000 eps (7367s)  elapsed 473.9 min, about 1563 min left
+  [68/288] A11 independent seed 6 R=0.988 1200000 eps (15581s)  elapsed 529.1 min, about 1712 min left
+  [69/288] A10 shared seed 9 R=1.000 60000 eps (114s)  elapsed 531.0 min, about 1685 min left
+  [70/288] A12 shared seed 8 R=0.966 2880000 eps (7271s)  elapsed 549.6 min, about 1711 min left
+  [71/288] A10 two_brain seed 9 R=0.984 480000 eps (1480s)  elapsed 555.7 min, about 1698 min left
+  [72/288] A11 shared seed 9 R=1.000 137500 eps (287s)  elapsed 560.5 min, about 1681 min left
+  [73/288] A10 independent seed 9 R=1.000 245000 eps (2519s)  elapsed 591.5 min, about 1742 min left
+  [74/288] A11 independent seed 7 R=0.981 1200000 eps (15591s)  elapsed 604.6 min, about 1749 min left
+  [75/288] A12 two_brain seed 8 R=0.987 2880000 eps (10059s)  elapsed 608.0 min, about 1727 min left
+  [76/288] A11 two_brain seed 9 R=0.994 1200000 eps (3951s)  elapsed 626.3 min, about 1747 min left
+  [77/288] A12 two_brain seed 9 R=1.000 330000 eps (1104s)  elapsed 626.4 min, about 1717 min left
+  [78/288] A10 shared seed 10 R=1.000 130000 eps (257s)  elapsed 630.7 min, about 1698 min left
+  [79/288] A10 two_brain seed 10 R=1.000 70000 eps (202s)  elapsed 634.1 min, about 1678 min left
+  [80/288] A11 independent seed 8 R=0.988 1200000 eps (15855s)  elapsed 682.5 min, about 1775 min left
+  [81/288] A11 shared seed 10 R=1.000 150000 eps (318s)  elapsed 687.8 min, about 1758 min left
+  [82/288] A11 two_brain seed 10 R=1.000 137500 eps (431s)  elapsed 695.0 min, about 1746 min left
+  [83/288] A10 independent seed 10 R=0.984 480000 eps (4941s)  elapsed 716.5 min, about 1770 min left
+  [84/288] A12 shared seed 9 R=0.578 2880000 eps (7258s)  elapsed 725.6 min, about 1762 min left
+  [85/288] A12 two_brain seed 10 R=1.000 330000 eps (1083s)  elapsed 743.7 min, about 1776 min left
+  [86/288] A12 independent seed 1 R=0.992 2880000 eps (44757s)  elapsed 750.8 min, about 1764 min left
+  [87/288] A12 independent seed 0 R=0.987 2880000 eps (45178s)  elapsed 753.0 min, about 1740 min left
+  [88/288] A10 shared seed 11 R=1.000 270000 eps (548s)  elapsed 760.0 min, about 1727 min left
+  [89/288] A10 two_brain seed 11 R=1.000 155000 eps (467s)  elapsed 760.8 min, about 1701 min left
+  [90/288] A12 independent seed 2 R=0.987 2880000 eps (44951s)  elapsed 770.9 min, about 1696 min left
+  [91/288] A11 two_brain seed 11 R=1.000 175000 eps (553s)  elapsed 780.1 min, about 1689 min left
+  [92/288] A11 shared seed 11 R=0.994 1200000 eps (2746s)  elapsed 806.6 min, about 1718 min left
+  [93/288] A12 independent seed 3 R=0.990 2880000 eps (45017s)  elapsed 809.1 min, about 1696 min left
+  [94/288] A12 two_brain seed 11 R=1.000 330000 eps (1097s)  elapsed 827.4 min, about 1708 min left
+  [95/288] A12 shared seed 10 R=0.656 2880000 eps (7288s)  elapsed 837.9 min, about 1702 min left
+  [96/288] A10 independent seed 11 R=0.984 480000 eps (4964s)  elapsed 842.7 min, about 1685 min left
+  [97/288] A10 two_brain seed 12 R=1.000 130000 eps (386s)  elapsed 849.1 min, about 1672 min left
+  [98/288] A10 shared seed 12 R=0.984 480000 eps (1002s)  elapsed 854.6 min, about 1657 min left
+  [99/288] A11 independent seed 9 R=0.994 1200000 eps (15785s)  elapsed 854.7 min, about 1632 min left
+  [100/288] A11 shared seed 12 R=1.000 150000 eps (320s)  elapsed 860.0 min, about 1617 min left
+  [101/288] A11 two_brain seed 12 R=1.000 287500 eps (933s)  elapsed 870.2 min, about 1611 min left
+  [102/288] A12 independent seed 4 R=0.992 2880000 eps (45100s)  elapsed 874.9 min, about 1595 min left
+  [103/288] A12 two_brain seed 12 R=1.000 360000 eps (1197s)  elapsed 894.8 min, about 1607 min left
+  [104/288] A12 shared seed 12 R=1.000 750000 eps (1856s)  elapsed 901.2 min, about 1594 min left
+  [105/288] A10 shared seed 13 R=1.000 65000 eps (127s)  elapsed 903.3 min, about 1574 min left
+  [106/288] A10 two_brain seed 13 R=1.000 275000 eps (837s)  elapsed 917.2 min, about 1575 min left
+  [107/288] A12 shared seed 11 R=0.656 2880000 eps (7363s)  elapsed 929.3 min, about 1572 min left
+  [108/288] A10 independent seed 12 R=0.984 480000 eps (4914s)  elapsed 931.1 min, about 1552 min left
+  [109/288] A11 independent seed 10 R=1.000 1087500 eps (14187s)  elapsed 931.5 min, about 1530 min left
+  [110/288] A11 shared seed 13 R=1.000 137500 eps (290s)  elapsed 934.1 min, about 1512 min left
+  [111/288] A11 two_brain seed 13 R=1.000 212500 eps (675s)  elapsed 942.3 min, about 1503 min left
+  [112/288] A12 two_brain seed 13 R=1.000 330000 eps (1095s)  elapsed 960.6 min, about 1509 min left
+  [113/288] A12 independent seed 5 R=0.987 2880000 eps (45128s)  elapsed 964.8 min, about 1494 min left
+  [114/288] A10 shared seed 14 R=1.000 105000 eps (209s)  elapsed 968.3 min, about 1478 min left
+  [115/288] A10 two_brain seed 14 R=0.969 480000 eps (1492s)  elapsed 993.2 min, about 1494 min left
+  [116/288] A10 independent seed 13 R=0.984 480000 eps (4957s)  elapsed 999.9 min, about 1483 min left
+  [117/288] A11 shared seed 14 R=1.000 137500 eps (287s)  elapsed 1004.6 min, about 1468 min left
+  [118/288] A11 independent seed 11 R=0.981 1200000 eps (15765s)  elapsed 1042.9 min, about 1502 min left
+  [119/288] A12 independent seed 6 R=0.982 2880000 eps (44855s)  elapsed 1049.0 min, about 1490 min left
+  [120/288] A12 shared seed 13 R=0.656 2880000 eps (7320s)  elapsed 1056.1 min, about 1479 min left
+  [121/288] A11 two_brain seed 14 R=0.988 1200000 eps (3982s)  elapsed 1071.0 min, about 1478 min left
+  [122/288] A12 two_brain seed 14 R=1.000 330000 eps (1091s)  elapsed 1074.3 min, about 1462 min left
+  [123/288] A10 independent seed 14 R=0.969 480000 eps (4938s)  elapsed 1075.5 min, about 1443 min left
+  [124/288] A10 shared seed 15 R=1.000 75000 eps (145s)  elapsed 1076.7 min, about 1424 min left
+  [125/288] A10 two_brain seed 15 R=1.000 110000 eps (324s)  elapsed 1080.9 min, about 1409 min left
+  [126/288] A11 shared seed 15 R=1.000 225000 eps (488s)  elapsed 1089.0 min, about 1400 min left
+  [127/288] A12 independent seed 7 R=0.995 2880000 eps (45012s)  elapsed 1122.7 min, about 1423 min left
+  [128/288] A11 independent seed 12 R=0.988 1200000 eps (15829s)  elapsed 1123.8 min, about 1405 min left
+  [129/288] A12 shared seed 14 R=1.000 2430000 eps (6141s)  elapsed 1151.4 min, about 1419 min left
+  [130/288] A11 two_brain seed 15 R=0.988 1200000 eps (3982s)  elapsed 1155.4 min, about 1404 min left
+  [131/288] A10 independent seed 15 R=0.969 480000 eps (4909s)  elapsed 1160.3 min, about 1391 min left
+  [132/288] A10 shared seed 16 R=1.000 60000 eps (113s)  elapsed 1162.2 min, about 1374 min left
+  [133/288] A10 two_brain seed 16 R=1.000 85000 eps (245s)  elapsed 1166.3 min, about 1359 min left
+  [134/288] A12 two_brain seed 15 R=1.000 450000 eps (1516s)  elapsed 1176.7 min, about 1352 min left
+  [135/288] A11 shared seed 16 R=1.000 162500 eps (346s)  elapsed 1182.4 min, about 1340 min left
+  [136/288] A11 independent seed 13 R=0.981 1200000 eps (15582s)  elapsed 1191.2 min, about 1331 min left
+  [137/288] A11 two_brain seed 16 R=1.000 287500 eps (923s)  elapsed 1197.8 min, about 1320 min left
+  [138/288] A12 independent seed 8 R=0.982 2880000 eps (45306s)  elapsed 1229.0 min, about 1336 min left
+  [139/288] A12 shared seed 15 R=0.945 2880000 eps (7328s)  elapsed 1245.9 min, about 1336 min left
+  [140/288] A10 independent seed 16 R=0.969 480000 eps (4884s)  elapsed 1247.7 min, about 1319 min left
+  [141/288] A12 two_brain seed 16 R=1.000 360000 eps (1211s)  elapsed 1249.2 min, about 1302 min left
+  [142/288] A10 shared seed 17 R=1.000 60000 eps (114s)  elapsed 1249.6 min, about 1285 min left
+  [143/288] A10 two_brain seed 17 R=1.000 55000 eps (159s)  elapsed 1251.8 min, about 1269 min left
+  [144/288] A11 shared seed 17 R=1.000 137500 eps (290s)  elapsed 1256.7 min, about 1257 min left
+  [145/288] A11 two_brain seed 17 R=1.000 150000 eps (473s)  elapsed 1264.6 min, about 1247 min left
+  [146/288] A10 independent seed 17 R=1.000 255000 eps (2589s)  elapsed 1292.8 min, about 1257 min left
+  [147/288] A11 independent seed 14 R=0.988 1200000 eps (15685s)  elapsed 1304.3 min, about 1251 min left
+  [148/288] A12 shared seed 16 R=0.656 2880000 eps (7268s)  elapsed 1318.9 min, about 1248 min left
+  [149/288] A12 independent seed 9 R=0.990 2880000 eps (45027s)  elapsed 1376.8 min, about 1284 min left
+  [150/288] A11 independent seed 15 R=0.981 1200000 eps (15658s)  elapsed 1383.7 min, about 1273 min left
+  [151/288] A10 shared seed 18 R=1.000 235000 eps (475s)  elapsed 1384.7 min, about 1256 min left
+  [152/288] A10 two_brain seed 18 R=1.000 60000 eps (172s)  elapsed 1386.5 min, about 1241 min left
+  [153/288] A11 shared seed 18 R=1.000 162500 eps (346s)  elapsed 1392.3 min, about 1229 min left
+  [154/288] A11 two_brain seed 18 R=1.000 137500 eps (425s)  elapsed 1399.4 min, about 1218 min left
+  [155/288] A12 shared seed 17 R=0.844 2880000 eps (7398s)  elapsed 1416.1 min, about 1215 min left
+  [156/288] A11 independent seed 16 R=0.988 1200000 eps (15666s)  elapsed 1452.3 min, about 1229 min left
+  [157/288] A10 independent seed 18 R=1.000 400000 eps (4105s)  elapsed 1453.1 min, about 1212 min left
+  [158/288] A12 two_brain seed 18 R=1.000 330000 eps (1084s)  elapsed 1470.4 min, about 1210 min left
+  [159/288] A12 two_brain seed 17 R=0.987 2880000 eps (10141s)  elapsed 1473.3 min, about 1195 min left
+  [160/288] A10 shared seed 19 R=0.969 480000 eps (993s)  elapsed 1486.9 min, about 1190 min left
+  [161/288] A12 independent seed 10 R=0.987 2880000 eps (44912s)  elapsed 1492.2 min, about 1177 min left
+  [162/288] A10 two_brain seed 19 R=1.000 370000 eps (1150s)  elapsed 1492.5 min, about 1161 min left
+  [163/288] A11 shared seed 19 R=1.000 587500 eps (1307s)  elapsed 1514.0 min, about 1161 min left
+  [164/288] A11 independent seed 17 R=0.975 1200000 eps (15715s)  elapsed 1526.5 min, about 1154 min left
+  [165/288] A12 shared seed 18 R=0.656 2880000 eps (7317s)  elapsed 1538.1 min, about 1147 min left
+  [166/288] A12 two_brain seed 19 R=1.000 330000 eps (1096s)  elapsed 1556.3 min, about 1144 min left
+  [167/288] A12 shared seed 19 R=1.000 780000 eps (1912s)  elapsed 1558.4 min, about 1129 min left
+  [168/288] A11 two_brain seed 19 R=0.988 1200000 eps (3974s)  elapsed 1558.7 min, about 1113 min left
+  [169/288] A10 two_brain seed 20 R=1.000 65000 eps (188s)  elapsed 1561.9 min, about 1100 min left
+  [170/288] A10 shared seed 20 R=1.000 265000 eps (543s)  elapsed 1567.4 min, about 1088 min left
+  [171/288] A10 independent seed 19 R=0.984 480000 eps (4941s)  elapsed 1569.3 min, about 1074 min left
+  [172/288] A11 shared seed 20 R=1.000 137500 eps (291s)  elapsed 1572.3 min, about 1060 min left
+  [173/288] A12 independent seed 11 R=0.979 2880000 eps (44969s)  elapsed 1576.9 min, about 1048 min left
+  [174/288] A12 shared seed 20 R=1.000 330000 eps (769s)  elapsed 1589.7 min, about 1042 min left
+  [175/288] A12 two_brain seed 20 R=1.000 330000 eps (1091s)  elapsed 1607.9 min, about 1038 min left
+  [176/288] A11 two_brain seed 20 R=0.988 1200000 eps (3994s)  elapsed 1635.9 min, about 1041 min left
+  [177/288] A10 shared seed 21 R=1.000 80000 eps (155s)  elapsed 1638.5 min, about 1028 min left
+  [178/288] A10 independent seed 20 R=0.969 480000 eps (4936s)  elapsed 1644.1 min, about 1016 min left
+  [179/288] A12 independent seed 12 R=0.984 2880000 eps (45067s)  elapsed 1645.9 min, about 1002 min left
+  [180/288] A11 shared seed 21 R=1.000 137500 eps (289s)  elapsed 1650.8 min, about 990 min left
+  [181/288] A11 independent seed 18 R=0.988 1200000 eps (15618s)  elapsed 1659.7 min, about 981 min left
+  [182/288] A10 two_brain seed 21 R=0.984 480000 eps (1486s)  elapsed 1663.2 min, about 969 min left
+  [183/288] A12 independent seed 13 R=0.987 2880000 eps (44999s)  elapsed 1710.6 min, about 981 min left
+  [184/288] A11 two_brain seed 21 R=0.994 1200000 eps (3963s)  elapsed 1716.8 min, about 970 min left
+  [185/288] A10 independent seed 21 R=0.984 480000 eps (4924s)  elapsed 1726.2 min, about 961 min left
+  [186/288] A10 shared seed 22 R=1.000 55000 eps (105s)  elapsed 1728.0 min, about 948 min left
+  [187/288] A12 two_brain seed 21 R=1.000 360000 eps (1192s)  elapsed 1730.5 min, about 935 min left
+  [188/288] A10 two_brain seed 22 R=1.000 70000 eps (203s)  elapsed 1731.3 min, about 921 min left
+  [189/288] A11 shared seed 22 R=1.000 175000 eps (382s)  elapsed 1737.7 min, about 910 min left
+  [190/288] A11 two_brain seed 22 R=1.000 137500 eps (423s)  elapsed 1744.8 min, about 900 min left
+  [191/288] A11 independent seed 21 R=1.000 512500 eps (6626s)  elapsed 1770.2 min, about 899 min left
+  [192/288] A11 independent seed 19 R=0.988 1200000 eps (15611s)  elapsed 1774.2 min, about 887 min left
+  [193/288] A12 shared seed 21 R=0.995 2880000 eps (7311s)  elapsed 1785.1 min, about 879 min left
+  [194/288] A12 two_brain seed 22 R=1.000 330000 eps (1084s)  elapsed 1792.3 min, about 868 min left
+  [195/288] A10 shared seed 23 R=1.000 55000 eps (105s)  elapsed 1794.1 min, about 856 min left
+  [196/288] A10 two_brain seed 23 R=1.000 95000 eps (279s)  elapsed 1798.7 min, about 844 min left
+  [197/288] A10 independent seed 22 R=0.969 480000 eps (4933s)  elapsed 1812.7 min, about 837 min left
+  [198/288] A11 shared seed 23 R=1.000 137500 eps (286s)  elapsed 1817.4 min, about 826 min left
+  [199/288] A12 independent seed 14 R=0.987 2880000 eps (45413s)  elapsed 1827.9 min, about 818 min left
+  [200/288] A11 independent seed 20 R=0.994 1200000 eps (15755s)  elapsed 1834.9 min, about 807 min left
+  [201/288] A10 independent seed 23 R=0.984 480000 eps (4937s)  elapsed 1881.0 min, about 814 min left
+  [202/288] A11 two_brain seed 23 R=0.994 1200000 eps (3942s)  elapsed 1883.2 min, about 802 min left
+  [203/288] A12 shared seed 22 R=0.841 2880000 eps (7293s)  elapsed 1891.7 min, about 792 min left
+  [204/288] A10 shared seed 24 R=1.000 70000 eps (135s)  elapsed 1894.0 min, about 780 min left
+  [205/288] A12 two_brain seed 23 R=1.000 420000 eps (1401s)  elapsed 1904.4 min, about 771 min left
+  [206/288] A12 independent seed 15 R=0.990 2880000 eps (45274s)  elapsed 1910.0 min, about 760 min left
+  [207/288] A10 two_brain seed 24 R=0.969 480000 eps (1505s)  elapsed 1919.1 min, about 751 min left
+  [208/288] A10 independent seed 24 R=1.000 145000 eps (1454s)  elapsed 1928.6 min, about 742 min left
+  [209/288] A11 two_brain seed 24 R=1.000 400000 eps (1309s)  elapsed 1940.9 min, about 734 min left
+  [210/288] A11 shared seed 24 R=0.981 1200000 eps (2757s)  elapsed 1955.9 min, about 726 min left
+  [211/288] A12 shared seed 23 R=0.898 2880000 eps (7289s)  elapsed 1956.4 min, about 714 min left
+  [212/288] A12 independent seed 22 R=1.000 750000 eps (11675s)  elapsed 1979.7 min, about 710 min left
+  [213/288] A10 shared seed 25 R=0.969 480000 eps (993s)  elapsed 1996.2 min, about 703 min left
+  [214/288] A10 two_brain seed 25 R=1.000 55000 eps (158s)  elapsed 1998.9 min, about 691 min left
+  [215/288] A11 independent seed 22 R=0.981 1200000 eps (15635s)  elapsed 2005.4 min, about 681 min left
+  [216/288] A12 independent seed 16 R=0.992 2880000 eps (45685s)  elapsed 2007.4 min, about 669 min left
+  [217/288] A12 two_brain seed 24 R=1.000 960000 eps (3335s)  elapsed 2011.5 min, about 658 min left
+  [218/288] A11 shared seed 25 R=1.000 200000 eps (437s)  elapsed 2012.7 min, about 646 min left
+  [219/288] A11 two_brain seed 25 R=1.000 137500 eps (431s)  elapsed 2014.6 min, about 635 min left
+  [220/288] A10 independent seed 25 R=1.000 130000 eps (1299s)  elapsed 2020.5 min, about 625 min left
+  [221/288] A12 two_brain seed 25 R=1.000 330000 eps (1104s)  elapsed 2033.0 min, about 616 min left
+  [222/288] A10 shared seed 26 R=0.969 480000 eps (1000s)  elapsed 2049.6 min, about 609 min left
+  [223/288] A12 shared seed 24 R=0.656 2880000 eps (7288s)  elapsed 2062.3 min, about 601 min left
+  [224/288] A10 two_brain seed 26 R=1.000 370000 eps (1150s)  elapsed 2068.8 min, about 591 min left
+  [225/288] A12 independent seed 17 R=0.990 2880000 eps (45187s)  elapsed 2072.1 min, about 580 min left
+  [226/288] A11 two_brain seed 26 R=1.000 137500 eps (430s)  elapsed 2079.3 min, about 570 min left
+  [227/288] A11 independent seed 23 R=0.988 1200000 eps (15682s)  elapsed 2089.3 min, about 561 min left
+  [228/288] A11 shared seed 26 R=0.994 1200000 eps (2754s)  elapsed 2114.7 min, about 557 min left
+  [229/288] A12 two_brain seed 26 R=1.000 330000 eps (1096s)  elapsed 2133.0 min, about 550 min left
+  [230/288] A12 shared seed 25 R=0.656 2880000 eps (7417s)  elapsed 2136.3 min, about 539 min left
+  [231/288] A10 shared seed 27 R=1.000 85000 eps (167s)  elapsed 2139.1 min, about 528 min left
+  [232/288] A10 independent seed 26 R=0.969 480000 eps (4939s)  elapsed 2144.7 min, about 518 min left
+  [233/288] A10 two_brain seed 27 R=0.984 480000 eps (1498s)  elapsed 2164.0 min, about 511 min left
+  [234/288] A11 shared seed 27 R=1.000 175000 eps (375s)  elapsed 2170.3 min, about 501 min left
+  [235/288] A11 two_brain seed 27 R=1.000 137500 eps (428s)  elapsed 2177.4 min, about 491 min left
+  [236/288] A11 independent seed 24 R=0.994 1200000 eps (15615s)  elapsed 2188.9 min, about 482 min left
+  [237/288] A12 shared seed 27 R=1.000 330000 eps (762s)  elapsed 2201.6 min, about 474 min left
+  [238/288] A12 independent seed 18 R=0.990 2880000 eps (45024s)  elapsed 2203.6 min, about 463 min left
+  [239/288] A12 shared seed 26 R=0.656 2880000 eps (7387s)  elapsed 2212.4 min, about 454 min left
+  [240/288] A10 shared seed 28 R=1.000 155000 eps (317s)  elapsed 2217.7 min, about 444 min left
+  [241/288] A10 two_brain seed 28 R=1.000 95000 eps (280s)  elapsed 2222.4 min, about 433 min left
+  [242/288] A10 independent seed 27 R=0.984 480000 eps (4998s)  elapsed 2228.0 min, about 424 min left
+  [243/288] A11 shared seed 28 R=1.000 137500 eps (291s)  elapsed 2232.8 min, about 413 min left
+  [244/288] A11 independent seed 27 R=1.000 262500 eps (3363s)  elapsed 2233.5 min, about 403 min left
+  [245/288] A11 two_brain seed 28 R=1.000 137500 eps (430s)  elapsed 2240.0 min, about 393 min left
+  [246/288] A11 independent seed 25 R=0.994 1200000 eps (15634s)  elapsed 2272.1 min, about 388 min left
+  [247/288] A12 two_brain seed 28 R=1.000 480000 eps (1627s)  elapsed 2299.2 min, about 382 min left
+  [248/288] A10 independent seed 28 R=0.984 480000 eps (4934s)  elapsed 2304.6 min, about 372 min left
+  [249/288] A10 shared seed 29 R=1.000 55000 eps (105s)  elapsed 2306.4 min, about 361 min left
+  [250/288] A12 independent seed 19 R=0.990 2880000 eps (45459s)  elapsed 2314.0 min, about 352 min left
+  [251/288] A10 two_brain seed 29 R=1.000 175000 eps (527s)  elapsed 2315.2 min, about 341 min left
+  [252/288] A11 independent seed 26 R=0.994 1200000 eps (15650s)  elapsed 2340.1 min, about 334 min left
+  [253/288] A12 independent seed 20 R=0.990 2880000 eps (44901s)  elapsed 2356.3 min, about 326 min left
+  [254/288] A11 shared seed 29 R=0.988 1200000 eps (2737s)  elapsed 2360.8 min, about 316 min left
+  [255/288] A12 shared seed 28 R=1.000 2880000 eps (7284s)  elapsed 2361.4 min, about 306 min left
+  [256/288] A11 two_brain seed 29 R=1.000 537500 eps (1746s)  elapsed 2369.2 min, about 296 min left
+  [257/288] A12 two_brain seed 27 R=0.987 2880000 eps (10102s)  elapsed 2369.9 min, about 286 min left
+  [258/288] A10 shared seed 0 plain re-run 55000 eps (105s)  elapsed 2371.7 min, about 276 min left
+  [259/288] A10 shared seed 1 plain re-run 55000 eps (104s)  elapsed 2373.4 min, about 266 min left
+  [260/288] A10 two_brain seed 1 plain re-run 70000 eps (204s)  elapsed 2376.8 min, about 256 min left
+  [261/288] A12 two_brain seed 29 R=1.000 330000 eps (1087s)  elapsed 2379.5 min, about 246 min left
+  [262/288] A11 shared seed 0 plain re-run 137500 eps (286s)  elapsed 2381.6 min, about 236 min left
+  [263/288] A11 shared seed 1 plain re-run 200000 eps (425s)  elapsed 2386.6 min, about 227 min left
+  [264/288] A11 two_brain seed 1 plain re-run 150000 eps (465s)  elapsed 2389.3 min, about 217 min left
+  [265/288] A10 independent seed 29 R=0.984 480000 eps (5029s)  elapsed 2397.8 min, about 208 min left
+  [266/288] A12 shared seed 0 plain re-run 330000 eps (767s)  elapsed 2399.4 min, about 198 min left
+  [267/288] A12 two_brain seed 0 plain re-run 360000 eps (1192s)  elapsed 2409.2 min, about 189 min left
+  [268/288] A12 two_brain seed 1 plain re-run 330000 eps (1097s)  elapsed 2416.1 min, about 180 min left
+  [269/288] A10 two_brain seed 0 plain re-run 480000 eps (1478s)  elapsed 2424.0 min, about 171 min left
+  [270/288] A10 independent seed 0 plain re-run 205000 eps (2103s)  elapsed 2444.3 min, about 163 min left
+  [271/288] A12 independent seed 21 R=0.990 2880000 eps (45099s)  elapsed 2468.5 min, about 155 min left
+  [272/288] A12 shared seed 29 R=0.656 2880000 eps (7281s)  elapsed 2482.1 min, about 146 min left
+  [273/288] A11 two_brain seed 0 plain re-run 1200000 eps (3998s)  elapsed 2482.7 min, about 136 min left
+  [274/288] A11 independent seed 28 R=0.981 1200000 eps (15657s)  elapsed 2494.4 min, about 127 min left
+  [275/288] A10 independent seed 1 plain re-run 480000 eps (4945s)  elapsed 2506.5 min, about 118 min left
+  [276/288] A12 shared seed 1 plain re-run 2880000 eps (7208s)  elapsed 2564.4 min, about 111 min left
+  [277/288] A11 independent seed 29 R=0.981 1200000 eps (15497s)  elapsed 2614.6 min, about 104 min left
+  [278/288] A12 independent seed 23 R=0.995 2880000 eps (44710s)  elapsed 2628.3 min, about 95 min left
+  [279/288] A12 independent seed 24 R=0.992 2880000 eps (44875s)  elapsed 2704.3 min, about 87 min left
+  [280/288] A11 independent seed 0 plain re-run 1200000 eps (15292s)  elapsed 2723.4 min, about 78 min left
+  [281/288] A11 independent seed 1 plain re-run 1200000 eps (15316s)  elapsed 2737.4 min, about 68 min left
+  [282/288] A12 independent seed 25 R=0.987 2880000 eps (44693s)  elapsed 2765.4 min, about 59 min left
+  [283/288] A12 independent seed 26 R=0.990 2880000 eps (44414s)  elapsed 2873.2 min, about 51 min left
