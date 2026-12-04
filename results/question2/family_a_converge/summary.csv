@@ -1,0 +1,860 @@
+condition,variant,metric,value,ci_low,ci_high,p_value,note
+A3,shared,converged,1,,,,stable from ep 50598
+A3,shared,stopped_early_share,0.42,,,,median episodes 89952
+A3,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A3,shared,mean_reward,0.6875,0.6875,0.6875,,
+A3,shared,share_of_achievable_gain,1.0,,,,
+A3,shared,block_homogeneity,0.0,,,1.0,
+A3,shared,distinct_conventions,66,,,,100 successful runs
+A3,shared,convention_entropy_bits,5.811272380112912,,,,
+A3,shared,dominant_convention_share,0.05,0.02154367915436796,0.11175046923191913,,(1375)
+A3,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3,shared,family_share:nonlinear,1.0,0.9630065017930143,1.0,,
+A3,two_brain,converged,1,,,,stable from ep 55283
+A3,two_brain,stopped_early_share,0.6,,,,median episodes 37012
+A3,two_brain,success_rate,0.96,0.9016292856411208,0.9843366960084523,,96/100
+A3,two_brain,mean_reward,0.685,0.6825874067768052,0.6874125932231949,,
+A3,two_brain,share_of_achievable_gain,0.9866666666666669,,,,
+A3,two_brain,block_homogeneity,3.6458333333333335,,,0.7964407118576284,
+A3,two_brain,distinct_conventions,61,,,,96 successful runs
+A3,two_brain,convention_entropy_bits,5.514868167875318,,,,
+A3,two_brain,dominant_convention_share,0.08333333333333333,0.04283062415096722,0.15589903239709585,,(59624)
+A3,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3,two_brain,family_share:nonlinear,1.0,0.9615244121423243,1.0,,
+A3,independent,converged,1,,,,stable from ep 67464
+A3,independent,stopped_early_share,0.62,,,,median episodes 12181
+A3,independent,success_rate,0.96,0.9016292856411208,0.9843366960084523,,96/100
+A3,independent,mean_reward,0.68546875,0.6833516811890307,0.6875858188109693,,
+A3,independent,share_of_achievable_gain,0.9891666666666664,,,,
+A3,independent,block_homogeneity,1.0416666666666667,,,1.0,
+A3,independent,distinct_conventions,62,,,,96 successful runs
+A3,independent,convention_entropy_bits,5.6940688816031315,,,,
+A3,independent,dominant_convention_share,0.07291666666666667,0.03576758131036273,0.14293031665140193,,(4471)
+A3,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3,independent,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3,independent,family_share:nonlinear,1.0,0.9615244121423243,1.0,,
+A3,POOLED,converged,1,,,,stable from ep 58094
+A3,POOLED,stopped_early_share,0.5466666666666666,,,,median episodes 54346
+A3,POOLED,success_rate,0.9733333333333334,0.9482710570494102,0.9864269301913529,,292/300
+A3,POOLED,mean_reward,0.6859895833333334,0.6849161771202673,0.6870629895463994,,
+A3,POOLED,share_of_achievable_gain,0.9919444444444446,,,,
+A3,POOLED,block_homogeneity,3.339041095890411,,,0.6620675864827035,
+A3,POOLED,distinct_conventions,125,,,,292 successful runs
+A3,POOLED,convention_entropy_bits,6.423658220665001,,,,
+A3,POOLED,dominant_convention_share,0.05136986301369863,0.031374720716923335,0.08301580100236353,,(59624)
+A3,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3,POOLED,family_share:nonlinear,1.0,0.9870151437327032,0.9999999999999999,,
+A3,all,variant_rate_homogeneity,4.109589041095891,,,0.13437312537492502,
+A3,shared,crossplay_all:self,0.6875,,,,
+A3,shared,crossplay_all:cross,0.49389880952380955,,,,
+A3,shared,crossplay_successful:self,0.6875,,,,
+A3,shared,crossplay_successful:cross,0.49389880952380955,,,,
+A3,two_brain,crossplay_all:self,0.6833333333333333,,,,
+A3,two_brain,crossplay_all:cross,0.49523809523809526,,,,
+A3,two_brain,crossplay_successful:self,0.6875,,,,
+A3,two_brain,crossplay_successful:cross,0.49122023809523807,,,,
+A3,independent,crossplay_all:self,0.6833333333333333,,,,
+A3,independent,crossplay_all:cross,0.502529761904762,,,,
+A3,independent,crossplay_successful:self,0.6875,,,,
+A3,independent,crossplay_successful:cross,0.5111607142857143,,,,
+A2,shared,converged,1,,,,stable from ep 31668
+A2,shared,stopped_early_share,0.96,,,,median episodes 6552
+A2,shared,success_rate,0.96,0.9016292856411208,0.9843366960084523,,96/100
+A2,shared,mean_reward,0.7466666666666667,0.7434498757024068,0.7498834576309266,,
+A2,shared,share_of_achievable_gain,0.9866666666666668,,,,
+A2,shared,block_homogeneity,3.6458333333333335,,,0.792241551689662,
+A2,shared,distinct_conventions,8,,,,96 successful runs
+A2,shared,convention_entropy_bits,2.8341430116649393,,,,
+A2,shared,dominant_convention_share,0.23958333333333334,0.1652822121585541,0.33392382318398534,,(232)
+A2,shared,uniform_test:entropy below uniform,,,,0.008398320335932814,
+A2,shared,uniform_test:dominant share above uniform,,,,0.020395920815836834,
+A2,shared,uniform_test:fewer distinct than uniform,,,,1.0,
+A2,shared,family_share:nonlinear,1.0,0.9615244121423243,1.0,,
+A2,two_brain,converged,0,,,,stable from ep 44772
+A2,two_brain,stopped_early_share,0.9,,,,median episodes 6552
+A2,two_brain,success_rate,0.91,0.837737871472837,0.9519274599974348,,91/100
+A2,two_brain,mean_reward,0.7425,0.7378021496426772,0.7471978503573229,,
+A2,two_brain,share_of_achievable_gain,0.9700000000000002,,,,
+A2,two_brain,block_homogeneity,4.151404151404151,,,0.5228954209158169,
+A2,two_brain,distinct_conventions,8,,,,91 successful runs
+A2,two_brain,convention_entropy_bits,2.562413869230258,,,,
+A2,two_brain,dominant_convention_share,0.34065934065934067,0.25151369352131475,0.44271285718129555,,(23)
+A2,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A2,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A2,two_brain,uniform_test:fewer distinct than uniform,,,,1.0,
+A2,two_brain,family_share:nonlinear,1.0,0.9594959960711198,1.0,,
+A2,independent,converged,0,,,,stable from ep 52416
+A2,independent,stopped_early_share,0.62,,,,median episodes 6552
+A2,independent,success_rate,0.7,0.6041514536665332,0.7810511470506724,,70/100
+A2,independent,mean_reward,0.7254166666666667,0.7179755738360383,0.7328577594972951,,
+A2,independent,share_of_achievable_gain,0.9016666666666668,,,,
+A2,independent,block_homogeneity,3.3333333333333335,,,0.5740851829634073,
+A2,independent,distinct_conventions,8,,,,70 successful runs
+A2,independent,convention_entropy_bits,2.9248158769520956,,,,
+A2,independent,dominant_convention_share,0.2,0.12304739248362952,0.30816644496253065,,(43)
+A2,independent,uniform_test:entropy below uniform,,,,1.0,
+A2,independent,uniform_test:dominant share above uniform,,,,1.0,
+A2,independent,uniform_test:fewer distinct than uniform,,,,1.0,
+A2,independent,family_share:nonlinear,1.0,0.9479769375897331,1.0,,
+A2,POOLED,converged,0,,,,stable from ep 52416
+A2,POOLED,stopped_early_share,0.8266666666666667,,,,median episodes 6552
+A2,POOLED,success_rate,0.8566666666666667,0.8124994228503402,0.8918152576761502,,257/300
+A2,POOLED,mean_reward,0.7381944444444444,0.7349119214572084,0.7414769674316803,,
+A2,POOLED,share_of_achievable_gain,0.9527777777777775,,,,
+A2,POOLED,block_homogeneity,3.1490362863089314,,,0.5478904219156169,
+A2,POOLED,distinct_conventions,8,,,,257 successful runs
+A2,POOLED,convention_entropy_bits,2.871345820815134,,,,
+A2,POOLED,dominant_convention_share,0.22568093385214008,0.1788299996884085,0.2806117599249463,,(23)
+A2,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A2,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A2,POOLED,uniform_test:fewer distinct than uniform,,,,1.0,
+A2,POOLED,family_share:nonlinear,1.0,0.9852728211302685,1.0,,
+A2,all,variant_rate_homogeneity,31.00171930142068,,,0.0001999600079984003,
+A2,shared,crossplay_all:self,0.75,,,,
+A2,shared,crossplay_all:cross,0.5119047619047619,,,,
+A2,shared,crossplay_successful:self,0.75,,,,
+A2,shared,crossplay_successful:cross,0.5119047619047619,,,,
+A2,two_brain,crossplay_all:self,0.75,,,,
+A2,two_brain,crossplay_all:cross,0.48333333333333334,,,,
+A2,two_brain,crossplay_successful:self,0.75,,,,
+A2,two_brain,crossplay_successful:cross,0.48333333333333334,,,,
+A2,independent,crossplay_all:self,0.7333333333333333,,,,
+A2,independent,crossplay_all:cross,0.49404761904761907,,,,
+A2,independent,crossplay_successful:self,0.75,,,,
+A2,independent,crossplay_successful:cross,0.5023809523809524,,,,
+A1,shared,converged,1,,,,stable from ep 1560
+A1,shared,stopped_early_share,0.38,,,,median episodes 29952
+A1,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A1,shared,mean_reward,0.75,0.75,0.75,,
+A1,shared,share_of_achievable_gain,1.0,,,,
+A1,shared,block_homogeneity,0.0,,,1.0,
+A1,shared,distinct_conventions,12,,,,100 successful runs
+A1,shared,convention_entropy_bits,3.3044434142663945,,,,
+A1,shared,dominant_convention_share,0.17,0.10893566114059931,0.25548004767601123,,(10)
+A1,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1,shared,uniform_test:dominant share above uniform,,,,0.09518096380723855,
+A1,shared,uniform_test:fewer distinct than uniform,,,,1.0,
+A1,shared,family_share:tracking,0.52,0.4231657776522397,0.615354482419481,,
+A1,shared,family_share:nonlinear,0.48,0.384645517580519,0.5768342223477603,,
+A1,two_brain,converged,1,,,,stable from ep 1560
+A1,two_brain,stopped_early_share,0.63,,,,median episodes 8112
+A1,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A1,two_brain,mean_reward,0.75,0.75,0.75,,
+A1,two_brain,share_of_achievable_gain,1.0,,,,
+A1,two_brain,block_homogeneity,0.0,,,1.0,
+A1,two_brain,distinct_conventions,12,,,,100 successful runs
+A1,two_brain,convention_entropy_bits,3.0899049542940893,,,,
+A1,two_brain,dominant_convention_share,0.27,0.1926958414957634,0.36432116767944994,,(10)
+A1,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A1,two_brain,uniform_test:fewer distinct than uniform,,,,1.0,
+A1,two_brain,family_share:tracking,0.68,0.5833738138954762,0.7633085267500092,,
+A1,two_brain,family_share:nonlinear,0.32,0.23669147324999093,0.41662618610452384,,
+A1,independent,converged,1,,,,stable from ep 1872
+A1,independent,stopped_early_share,0.53,,,,median episodes 21996
+A1,independent,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A1,independent,mean_reward,0.75,0.75,0.75,,
+A1,independent,share_of_achievable_gain,1.0,,,,
+A1,independent,block_homogeneity,0.0,,,1.0,
+A1,independent,distinct_conventions,12,,,,100 successful runs
+A1,independent,convention_entropy_bits,3.206423428242191,,,,
+A1,independent,dominant_convention_share,0.19,0.12514751509768735,0.27778845379064376,,(3)
+A1,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1,independent,uniform_test:dominant share above uniform,,,,0.015196960607878424,
+A1,independent,uniform_test:fewer distinct than uniform,,,,1.0,
+A1,independent,family_share:tracking,0.67,0.5730534379509052,0.7543687726587197,,
+A1,independent,family_share:nonlinear,0.33,0.24563122734128034,0.4269465620490947,,
+A1,POOLED,converged,1,,,,stable from ep 1560
+A1,POOLED,stopped_early_share,0.5133333333333333,,,,median episodes 27612
+A1,POOLED,success_rate,1.0,0.9873570287754538,0.9999999999999998,,300/300
+A1,POOLED,mean_reward,0.75,0.75,0.75,,
+A1,POOLED,share_of_achievable_gain,1.0,,,,
+A1,POOLED,block_homogeneity,0.0,,,1.0,
+A1,POOLED,distinct_conventions,12,,,,300 successful runs
+A1,POOLED,convention_entropy_bits,3.2805664576113425,,,,
+A1,POOLED,dominant_convention_share,0.19333333333333333,0.15263726685545376,0.2417837554956011,,(10)
+A1,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A1,POOLED,uniform_test:fewer distinct than uniform,,,,1.0,
+A1,POOLED,family_share:tracking,0.6233333333333333,0.5672684321681708,0.6762796349297745,,
+A1,POOLED,family_share:nonlinear,0.37666666666666665,0.3237203650702255,0.4327315678318291,,
+A1,all,variant_rate_homogeneity,0.0,,,1.0,
+A1,all,variant_family_homogeneity,6.843026832615588,,,0.03979204159168166,
+A1,shared,crossplay_all:self,0.75,,,,
+A1,shared,crossplay_all:cross,0.5005952380952381,,,,
+A1,shared,crossplay_successful:self,0.75,,,,
+A1,shared,crossplay_successful:cross,0.5005952380952381,,,,
+A1,two_brain,crossplay_all:self,0.75,,,,
+A1,two_brain,crossplay_all:cross,0.5279761904761905,,,,
+A1,two_brain,crossplay_successful:self,0.75,,,,
+A1,two_brain,crossplay_successful:cross,0.5279761904761905,,,,
+A1,independent,crossplay_all:self,0.75,,,,
+A1,independent,crossplay_all:cross,0.49523809523809526,,,,
+A1,independent,crossplay_successful:self,0.75,,,,
+A1,independent,crossplay_successful:cross,0.49523809523809526,,,,
+A6,shared,converged,0,,,,stable from ep 155625
+A6,shared,stopped_early_share,0.72,,,,median episodes 43125
+A6,shared,success_rate,0.85,0.7671644040916763,0.9069401471634337,,85/100
+A6,shared,mean_reward,0.8084375,0.8061498723610154,0.8107251276389846,,
+A6,shared,share_of_achievable_gain,0.9870000000000001,,,,
+A6,shared,block_homogeneity,8.627450980392156,,,0.08078384323135374,
+A6,shared,distinct_conventions,66,,,,85 successful runs
+A6,shared,convention_entropy_bits,5.929921671406366,,,,
+A6,shared,dominant_convention_share,0.047058823529411764,0.018450260833070706,0.1148372715631877,,"(61064,3855)"
+A6,shared,family_share:nonlinear,1.0,0.9567605161859486,1.0,,
+A6,two_brain,converged,1,,,,stable from ep 125625
+A6,two_brain,stopped_early_share,0.76,,,,median episodes 45000
+A6,two_brain,success_rate,0.81,0.7222115462093562,0.8748524849023126,,81/100
+A6,two_brain,mean_reward,0.80734375,0.8048035732291539,0.8098839267708462,,
+A6,two_brain,share_of_achievable_gain,0.9835,,,,
+A6,two_brain,block_homogeneity,6.107862248213126,,,0.23775244951009797,
+A6,two_brain,distinct_conventions,61,,,,81 successful runs
+A6,two_brain,convention_entropy_bits,5.774733490405397,,,,
+A6,two_brain,dominant_convention_share,0.04938271604938271,0.01936930555403383,0.1202023023048095,,"(61064,61680)"
+A6,two_brain,family_share:nonlinear,1.0,0.9547219145675847,1.0,,
+A6,independent,converged,0,,,,stable from ep 138750
+A6,independent,stopped_early_share,0.6464646464646465,,,,median episodes 86250
+A6,independent,success_rate,0.6464646464646465,0.5484359722410154,0.7335514706886112,,64/99
+A6,independent,mean_reward,0.8019255050505051,0.7985817796195407,0.8052692304814695,,
+A6,independent,share_of_achievable_gain,0.9661616161616162,,,,
+A6,independent,block_homogeneity,2.809264567669173,,,0.6222755448910218,
+A6,independent,distinct_conventions,54,,,,64 successful runs
+A6,independent,convention_entropy_bits,5.6875,,,,
+A6,independent,dominant_convention_share,0.03125,0.008612138346171874,0.10697291770958313,,"(62256,21845)"
+A6,independent,family_share:nonlinear,1.0,0.9433759402071946,1.0,,
+A6,POOLED,converged,0,,,,stable from ep 155625
+A6,POOLED,stopped_early_share,0.7090301003344481,,,,median episodes 67500
+A6,POOLED,success_rate,0.7692307692307693,0.7182405719410531,0.8133907331878943,,230/299
+A6,POOLED,mean_reward,0.8059155518394648,0.8042969223609945,0.8075341813179352,,
+A6,POOLED,share_of_achievable_gain,0.9789297658862874,,,,
+A6,POOLED,block_homogeneity,4.930451977401131,,,0.3039392121575685,
+A6,POOLED,distinct_conventions,128,,,,230 successful runs
+A6,POOLED,convention_entropy_bits,6.777394359813551,,,,
+A6,POOLED,dominant_convention_share,0.021739130434782608,0.009320557477934803,0.04987107984120943,,"(61064,61680)"
+A6,POOLED,family_share:nonlinear,1.0,0.9835723791663494,1.0,,
+A6,all,variant_rate_homogeneity,13.016720538720541,,,0.0013997200559888023,
+A6,shared,crossplay_all:self,0.809375,,,,
+A6,shared,crossplay_all:cross,0.4908482142857143,,,,
+A6,shared,crossplay_successful:self,0.8125,,,,
+A6,shared,crossplay_successful:cross,0.48385416666666664,,,,
+A6,two_brain,crossplay_all:self,0.8083333333333333,,,,
+A6,two_brain,crossplay_all:cross,0.49032738095238093,,,,
+A6,two_brain,crossplay_successful:self,0.8125,,,,
+A6,two_brain,crossplay_successful:cross,0.4845238095238095,,,,
+A6,independent,crossplay_all:self,0.7979166666666667,,,,
+A6,independent,crossplay_all:cross,0.5026785714285714,,,,
+A6,independent,crossplay_successful:self,0.8125,,,,
+A6,independent,crossplay_successful:cross,0.5034226190476191,,,,
+A5,shared,converged,1,,,,stable from ep 50278
+A5,shared,stopped_early_share,0.37,,,,median episodes 104928
+A5,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A5,shared,mean_reward,0.8333333333333331,0.8333333333333331,0.8333333333333331,,
+A5,shared,share_of_achievable_gain,0.9999999999999993,,,,
+A5,shared,block_homogeneity,0.0,,,1.0,
+A5,shared,distinct_conventions,82,,,,100 successful runs
+A5,shared,convention_entropy_bits,6.248758439731455,,,,
+A5,shared,dominant_convention_share,0.04,0.01566330399154762,0.0983707143588792,,"(51,85)"
+A5,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A5,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A5,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A5,shared,family_share:nonlinear,0.71,0.6146110882442888,0.7898516425087772,,
+A5,shared,family_share:tracking,0.29,0.2101483574912227,0.3853889117557111,,
+A5,two_brain,converged,1,,,,stable from ep 43720
+A5,two_brain,stopped_early_share,0.87,,,,median episodes 13116
+A5,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A5,two_brain,mean_reward,0.8333333333333331,0.8333333333333331,0.8333333333333331,,
+A5,two_brain,share_of_achievable_gain,0.9999999999999993,,,,
+A5,two_brain,block_homogeneity,0.0,,,1.0,
+A5,two_brain,distinct_conventions,83,,,,100 successful runs
+A5,two_brain,convention_entropy_bits,6.205113159965453,,,,
+A5,two_brain,dominant_convention_share,0.06,0.027786123963188192,0.1247681544589592,,"(51,85)"
+A5,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A5,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A5,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A5,two_brain,family_share:nonlinear,0.69,0.5937394428051057,0.7722030278762395,,
+A5,two_brain,family_share:tracking,0.3,0.2189488529493276,0.3958485463334666,,
+A5,two_brain,family_share:XOR-type,0.01,0.0017674320641406505,0.054486196178705315,,
+A5,independent,converged,1,,,,stable from ep 64487
+A5,independent,stopped_early_share,0.96,,,,median episodes 13116
+A5,independent,success_rate,0.99,0.9455138038212946,0.9982325679358593,,99/100
+A5,independent,mean_reward,0.8329166666666665,0.8320999999999998,0.8337333333333332,,
+A5,independent,share_of_achievable_gain,0.9987499999999995,,,,
+A5,independent,block_homogeneity,4.0404040404040416,,,1.0,
+A5,independent,distinct_conventions,81,,,,99 successful runs
+A5,independent,convention_entropy_bits,6.197489069552706,,,,
+A5,independent,dominant_convention_share,0.04040404040404041,0.015822638994147556,0.09932021250254229,,"(170,240)"
+A5,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A5,independent,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A5,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A5,independent,family_share:nonlinear,0.6565656565656566,0.5587561692443306,0.7426786835425114,,
+A5,independent,family_share:tracking,0.3333333333333333,0.24823816410788008,0.4308795732480624,,
+A5,independent,family_share:XOR-type,0.010101010101010102,0.0017853072791700793,0.055015314645872934,,
+A5,POOLED,converged,1,,,,stable from ep 52464
+A5,POOLED,stopped_early_share,0.7333333333333333,,,,median episodes 13116
+A5,POOLED,success_rate,0.9966666666666667,0.9813633063054688,0.9994113422781488,,299/300
+A5,POOLED,mean_reward,0.8331944444444443,0.8329222222222221,0.8334666666666666,,
+A5,POOLED,share_of_achievable_gain,0.9995833333333329,,,,
+A5,POOLED,block_homogeneity,4.013377926421405,,,1.0,
+A5,POOLED,distinct_conventions,212,,,,299 successful runs
+A5,POOLED,convention_entropy_bits,7.409078567308173,,,,
+A5,POOLED,dominant_convention_share,0.033444816053511704,0.018266167791008543,0.0604597071718714,,"(51,85)"
+A5,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A5,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A5,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A5,POOLED,family_share:nonlinear,0.68561872909699,0.6309222526272263,0.7356061627101224,,
+A5,POOLED,family_share:tracking,0.3076923076923077,0.2580930290753932,0.36217032440393004,,
+A5,POOLED,family_share:XOR-type,0.006688963210702341,0.001836275671666143,0.024056674557902266,,
+A5,all,variant_rate_homogeneity,2.006688963210703,,,1.0,
+A5,all,variant_family_homogeneity,1.548984109386549,,,0.8336332733453309,
+A5,shared,crossplay_all:self,0.8333333333333336,,,,
+A5,shared,crossplay_all:cross,0.4902777777777778,,,,
+A5,shared,crossplay_successful:self,0.8333333333333336,,,,
+A5,shared,crossplay_successful:cross,0.4902777777777778,,,,
+A5,two_brain,crossplay_all:self,0.8333333333333336,,,,
+A5,two_brain,crossplay_all:cross,0.49702380952380953,,,,
+A5,two_brain,crossplay_successful:self,0.8333333333333336,,,,
+A5,two_brain,crossplay_successful:cross,0.49702380952380953,,,,
+A5,independent,crossplay_all:self,0.8333333333333336,,,,
+A5,independent,crossplay_all:cross,0.49404761904761907,,,,
+A5,independent,crossplay_successful:self,0.8333333333333336,,,,
+A5,independent,crossplay_successful:cross,0.49404761904761907,,,,
+A4,shared,converged,1,,,,stable from ep 44375
+A4,shared,stopped_early_share,0.99,,,,median episodes 6875
+A4,shared,success_rate,0.99,0.9455138038212946,0.9982325679358593,,99/100
+A4,shared,mean_reward,0.99875,0.9963000000000001,1.0012,,
+A4,shared,share_of_achievable_gain,0.9975,,,,
+A4,shared,block_homogeneity,4.0404040404040416,,,1.0,
+A4,shared,distinct_conventions,15,,,,99 successful runs
+A4,shared,convention_entropy_bits,3.23403256005671,,,,
+A4,shared,dominant_convention_share,0.20202020202020202,0.13475729804135694,0.2915441111707826,,"(12,10)"
+A4,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A4,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A4,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A4,shared,family_share:tracking,0.9292929292929293,0.8611851492148981,0.9653297697167653,,
+A4,shared,family_share:XOR-type,0.0707070707070707,0.034670230283234696,0.13881485078510197,,
+A4,two_brain,converged,1,,,,stable from ep 40625
+A4,two_brain,stopped_early_share,0.98,,,,median episodes 6875
+A4,two_brain,success_rate,0.99,0.9455138038212946,0.9982325679358593,,99/100
+A4,two_brain,mean_reward,0.99875,0.9963000000000001,1.0012,,
+A4,two_brain,share_of_achievable_gain,0.9975,,,,
+A4,two_brain,block_homogeneity,4.0404040404040416,,,1.0,
+A4,two_brain,distinct_conventions,12,,,,99 successful runs
+A4,two_brain,convention_entropy_bits,3.1734297328744354,,,,
+A4,two_brain,dominant_convention_share,0.15151515151515152,0.09402325244184671,0.2350411074842148,,"(5,3)"
+A4,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A4,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A4,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A4,two_brain,family_share:tracking,0.9595959595959596,0.9006797874974577,0.9841773610058524,,
+A4,two_brain,family_share:XOR-type,0.04040404040404041,0.015822638994147556,0.09932021250254229,,
+A4,independent,converged,0,,,,stable from ep 59375
+A4,independent,stopped_early_share,0.85,,,,median episodes 6875
+A4,independent,success_rate,0.93,0.8625048526092651,0.9656807389327273,,93/100
+A4,independent,mean_reward,0.98875,0.9801529324355877,0.9973470675644124,,
+A4,independent,share_of_achievable_gain,0.9775,,,,
+A4,independent,block_homogeneity,3.9938556067588324,,,0.592881423715257,
+A4,independent,distinct_conventions,11,,,,93 successful runs
+A4,independent,convention_entropy_bits,3.1604408551703984,,,,
+A4,independent,dominant_convention_share,0.16129032258064516,0.1002507837734874,0.24920139541510739,,"(10,3)"
+A4,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A4,independent,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A4,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A4,independent,family_share:tracking,0.946236559139785,0.8802516127823959,0.9768193257469159,,
+A4,independent,family_share:XOR-type,0.053763440860215055,0.023180674253084205,0.11974838721760417,,
+A4,POOLED,converged,0,,,,stable from ep 59375
+A4,POOLED,stopped_early_share,0.94,,,,median episodes 6875
+A4,POOLED,success_rate,0.97,0.9439774608583589,0.9841381461905676,,291/300
+A4,POOLED,mean_reward,0.9954166666666666,0.9922913307129673,0.998542002620366,,
+A4,POOLED,share_of_achievable_gain,0.9908333333333332,,,,
+A4,POOLED,block_homogeneity,3.894616265750286,,,0.5718856228754249,
+A4,POOLED,distinct_conventions,19,,,,291 successful runs
+A4,POOLED,convention_entropy_bits,3.303518193462649,,,,
+A4,POOLED,dominant_convention_share,0.15807560137457044,0.12065172101261215,0.20440927686753826,,"(5,3)"
+A4,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A4,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A4,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A4,POOLED,family_share:tracking,0.9450171821305842,0.9125621038338164,0.965876094905083,,
+A4,POOLED,family_share:XOR-type,0.054982817869415807,0.034123905094916945,0.0874378961661834,,
+A4,all,variant_rate_homogeneity,8.24742268041237,,,0.021395720855828835,
+A4,all,variant_family_homogeneity,0.878715009330845,,,0.6442711457708459,
+A4,shared,crossplay_all:self,0.9916666666666667,,,,
+A4,shared,crossplay_all:cross,0.49642857142857144,,,,
+A4,shared,crossplay_successful:self,1.0,,,,
+A4,shared,crossplay_successful:cross,0.5,,,,
+A4,two_brain,crossplay_all:self,0.9916666666666667,,,,
+A4,two_brain,crossplay_all:cross,0.5369047619047619,,,,
+A4,two_brain,crossplay_successful:self,1.0,,,,
+A4,two_brain,crossplay_successful:cross,0.5571428571428572,,,,
+A4,independent,crossplay_all:self,0.9916666666666667,,,,
+A4,independent,crossplay_all:cross,0.49642857142857144,,,,
+A4,independent,crossplay_successful:self,1.0,,,,
+A4,independent,crossplay_successful:cross,0.5166666666666667,,,,
+A7,shared,converged,0,,,,stable from ep 159375
+A7,shared,stopped_early_share,0.94,,,,median episodes 37500
+A7,shared,success_rate,0.94,0.8752318455410406,0.9722138760368118,,94/100
+A7,shared,mean_reward,0.9975,0.9955507534046298,0.9994492465953703,,
+A7,shared,share_of_achievable_gain,0.9950000000000001,,,,
+A7,shared,block_homogeneity,4.255319148936171,,,0.5040991801639672,
+A7,shared,distinct_conventions,61,,,,94 successful runs
+A7,shared,convention_entropy_bits,5.697106309825212,,,,
+A7,shared,dominant_convention_share,0.05319148936170213,0.022931748685590003,0.11853648970259889,,"(15,170,204)"
+A7,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A7,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A7,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A7,shared,family_share:tracking,0.7446808510638298,0.6481418017992592,0.822006543845304,,
+A7,shared,family_share:nonlinear,0.24468085106382978,0.16893461096432763,0.34047581097178026,,
+A7,shared,family_share:XOR-type,0.010638297872340425,0.0018803957480879353,0.05782291296278563,,
+A7,two_brain,converged,1,,,,stable from ep 93750
+A7,two_brain,stopped_early_share,0.85,,,,median episodes 45938
+A7,two_brain,success_rate,0.85,0.7671644040916763,0.9069401471634337,,85/100
+A7,two_brain,mean_reward,0.9925,0.988254094862375,0.9967459051376251,,
+A7,two_brain,share_of_achievable_gain,0.9850000000000001,,,,
+A7,two_brain,block_homogeneity,6.2745098039215685,,,0.20475904819036192,
+A7,two_brain,distinct_conventions,60,,,,85 successful runs
+A7,two_brain,convention_entropy_bits,5.770983141943697,,,,
+A7,two_brain,dominant_convention_share,0.047058823529411764,0.018450260833070706,0.1148372715631877,,"(170,240,51)"
+A7,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A7,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A7,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A7,two_brain,family_share:tracking,0.6941176470588235,0.5895420487784417,0.7819061516231618,,
+A7,two_brain,family_share:nonlinear,0.24705882352941178,0.1676462116157798,0.34834552725485807,,
+A7,two_brain,family_share:XOR-type,0.058823529411764705,0.025385160033412506,0.13041438450839762,,
+A7,independent,converged,0,,,,stable from ep 180000
+A7,independent,stopped_early_share,0.7070707070707071,,,,median episodes 80625
+A7,independent,success_rate,0.7272727272727273,0.6322907548010729,0.8052759669862785,,72/99
+A7,independent,mean_reward,0.9873737373737376,0.9829158261873523,0.9918316485601228,,
+A7,independent,share_of_achievable_gain,0.9747474747474751,,,,
+A7,independent,block_homogeneity,1.656030701754386,,,0.8196360727854429,
+A7,independent,distinct_conventions,47,,,,72 successful runs
+A7,independent,convention_entropy_bits,5.360693577741059,,,,
+A7,independent,dominant_convention_share,0.05555555555555555,0.02181421598131665,0.13432015965997918,,"(51,240,170)"
+A7,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A7,independent,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A7,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A7,independent,family_share:tracking,0.8194444444444444,0.7151965826080176,0.891331834899801,,
+A7,independent,family_share:nonlinear,0.1527777777777778,0.08750708729475694,0.25322289367500544,,
+A7,independent,family_share:XOR-type,0.027777777777777776,0.007651021904494577,0.09574175221438225,,
+A7,POOLED,converged,0,,,,stable from ep 165000
+A7,POOLED,stopped_early_share,0.8327759197324415,,,,median episodes 50625
+A7,POOLED,success_rate,0.8394648829431438,0.7935898862852814,0.8767278462686089,,251/299
+A7,POOLED,mean_reward,0.9924749163879598,0.9902819640551942,0.9946678687207254,,
+A7,POOLED,share_of_achievable_gain,0.9849498327759196,,,,
+A7,POOLED,block_homogeneity,0.5866580289013436,,,0.9750049990002,
+A7,POOLED,distinct_conventions,109,,,,251 successful runs
+A7,POOLED,convention_entropy_bits,6.349682800631832,,,,
+A7,POOLED,dominant_convention_share,0.035856573705179286,0.018976915304131595,0.06672915042696174,,"(170,240,204)"
+A7,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A7,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A7,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A7,POOLED,family_share:tracking,0.749003984063745,0.6918844267656868,0.7986166109322245,,
+A7,POOLED,family_share:nonlinear,0.21912350597609562,0.17239468708483807,0.274320142391918,,
+A7,POOLED,family_share:XOR-type,0.03187250996015936,0.016237065545536333,0.06162098358239042,,
+A7,all,variant_rate_homogeneity,16.829105622962693,,,0.0003999200159968006,
+A7,all,variant_family_homogeneity,6.155218082013111,,,0.1931613677264547,
+A7,shared,crossplay_all:self,0.9944444444444446,,,,
+A7,shared,crossplay_all:cross,0.49464285714285716,,,,
+A7,shared,crossplay_successful:self,1.0,,,,
+A7,shared,crossplay_successful:cross,0.49841269841269836,,,,
+A7,two_brain,crossplay_all:self,0.9944444444444446,,,,
+A7,two_brain,crossplay_all:cross,0.5273809523809524,,,,
+A7,two_brain,crossplay_successful:self,1.0,,,,
+A7,two_brain,crossplay_successful:cross,0.5039682539682541,,,,
+A7,independent,crossplay_all:self,0.9888888888888889,,,,
+A7,independent,crossplay_all:cross,0.5079365079365079,,,,
+A7,independent,crossplay_successful:self,1.0,,,,
+A7,independent,crossplay_successful:cross,0.49126984126984125,,,,
+A8,shared,converged,1,,,,stable from ep 9837
+A8,shared,stopped_early_share,0.39,,,,median episodes 104928
+A8,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A8,shared,mean_reward,1.0,1.0,1.0,,
+A8,shared,share_of_achievable_gain,1.0,,,,
+A8,shared,block_homogeneity,0.0,,,1.0,
+A8,shared,distinct_conventions,85,,,,100 successful runs
+A8,shared,convention_entropy_bits,6.336307314753091,,,,
+A8,shared,dominant_convention_share,0.03,0.010254524024038925,0.0845193642905276,,"(3,8,10)"
+A8,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A8,shared,uniform_test:dominant share above uniform,,,,0.05098980203959208,
+A8,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A8,shared,family_share:tracking,0.93,0.8625048526092651,0.9656807389327273,,
+A8,shared,family_share:nonlinear,0.06,0.027786123963188192,0.1247681544589592,,
+A8,shared,family_share:XOR-type,0.01,0.0017674320641406505,0.054486196178705315,,
+A8,two_brain,converged,1,,,,stable from ep 22953
+A8,two_brain,stopped_early_share,0.7,,,,median episodes 18581
+A8,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A8,two_brain,mean_reward,1.0,1.0,1.0,,
+A8,two_brain,share_of_achievable_gain,1.0,,,,
+A8,two_brain,block_homogeneity,0.0,,,1.0,
+A8,two_brain,distinct_conventions,76,,,,100 successful runs
+A8,two_brain,convention_entropy_bits,6.116307314753091,,,,
+A8,two_brain,dominant_convention_share,0.04,0.01566330399154762,0.0983707143588792,,"(3,5,3)"
+A8,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A8,two_brain,uniform_test:dominant share above uniform,,,,0.0009998000399920016,
+A8,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A8,two_brain,family_share:tracking,0.9,0.8256343384950865,0.9447708629393249,,
+A8,two_brain,family_share:nonlinear,0.1,0.0552291370606751,0.17436566150491345,,
+A8,independent,converged,1,,,,stable from ep 5465
+A8,independent,stopped_early_share,0.98,,,,median episodes 16395
+A8,independent,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A8,independent,mean_reward,1.0,1.0,1.0,,
+A8,independent,share_of_achievable_gain,1.0,,,,
+A8,independent,block_homogeneity,0.0,,,1.0,
+A8,independent,distinct_conventions,84,,,,100 successful runs
+A8,independent,convention_entropy_bits,6.301209564709821,,,,
+A8,independent,dominant_convention_share,0.03,0.010254524024038925,0.0845193642905276,,"(5,3,3)"
+A8,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A8,independent,uniform_test:dominant share above uniform,,,,0.055188962207558485,
+A8,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A8,independent,family_share:tracking,0.9,0.8256343384950865,0.9447708629393249,,
+A8,independent,family_share:nonlinear,0.1,0.0552291370606751,0.17436566150491345,,
+A8,POOLED,converged,1,,,,stable from ep 9837
+A8,POOLED,stopped_early_share,0.69,,,,median episodes 21860
+A8,POOLED,success_rate,1.0,0.9873570287754538,0.9999999999999998,,300/300
+A8,POOLED,mean_reward,1.0,1.0,1.0,,
+A8,POOLED,share_of_achievable_gain,1.0,,,,
+A8,POOLED,block_homogeneity,0.0,,,1.0,
+A8,POOLED,distinct_conventions,177,,,,300 successful runs
+A8,POOLED,convention_entropy_bits,7.2283973491398825,,,,
+A8,POOLED,dominant_convention_share,0.02,0.009197631557703617,0.042939620817860576,,"(12,12,10)"
+A8,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A8,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A8,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A8,POOLED,family_share:tracking,0.91,0.8722229892013517,0.9374097743945206,,
+A8,POOLED,family_share:nonlinear,0.08666666666666667,0.05982889751804311,0.12395595869424827,,
+A8,POOLED,family_share:XOR-type,0.0033333333333333335,0.0005886577218511581,0.018636693694531237,,
+A8,all,variant_rate_homogeneity,0.0,,,1.0,
+A8,all,variant_family_homogeneity,3.296703296703297,,,0.5430913817236552,
+A8,shared,crossplay_all:self,1.0,,,,
+A8,shared,crossplay_all:cross,0.5238095238095238,,,,
+A8,shared,crossplay_successful:self,1.0,,,,
+A8,shared,crossplay_successful:cross,0.5238095238095238,,,,
+A8,two_brain,crossplay_all:self,1.0,,,,
+A8,two_brain,crossplay_all:cross,0.493452380952381,,,,
+A8,two_brain,crossplay_successful:self,1.0,,,,
+A8,two_brain,crossplay_successful:cross,0.493452380952381,,,,
+A8,independent,crossplay_all:self,1.0,,,,
+A8,independent,crossplay_all:cross,0.4845238095238095,,,,
+A8,independent,crossplay_successful:self,1.0,,,,
+A8,independent,crossplay_successful:cross,0.4845238095238095,,,,
+A1r,shared,converged,1,,,,stable from ep 1248
+A1r,shared,stopped_early_share,0.69,,,,median episodes 4836
+A1r,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A1r,shared,mean_reward,1.0,1.0,1.0,,
+A1r,shared,share_of_achievable_gain,1.0,,,,
+A1r,shared,block_homogeneity,0.0,,,1.0,
+A1r,shared,distinct_conventions,12,,,,100 successful runs
+A1r,shared,convention_entropy_bits,3.0348842420917057,,,,
+A1r,shared,dominant_convention_share,0.27,0.1926958414957634,0.36432116767944994,,"(2,2)"
+A1r,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1r,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A1r,shared,uniform_test:fewer distinct than uniform,,,,1.0,
+A1r,shared,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A1r,two_brain,converged,1,,,,stable from ep 936
+A1r,two_brain,stopped_early_share,0.88,,,,median episodes 3744
+A1r,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A1r,two_brain,mean_reward,1.0,1.0,1.0,,
+A1r,two_brain,share_of_achievable_gain,1.0,,,,
+A1r,two_brain,block_homogeneity,0.0,,,1.0,
+A1r,two_brain,distinct_conventions,12,,,,100 successful runs
+A1r,two_brain,convention_entropy_bits,3.2702851582141275,,,,
+A1r,two_brain,dominant_convention_share,0.23,0.15843265880303448,0.3215438302287378,,"(1,1)"
+A1r,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1r,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A1r,two_brain,uniform_test:fewer distinct than uniform,,,,1.0,
+A1r,two_brain,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A1r,independent,converged,1,,,,stable from ep 936
+A1r,independent,stopped_early_share,0.88,,,,median episodes 3744
+A1r,independent,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A1r,independent,mean_reward,1.0,1.0,1.0,,
+A1r,independent,share_of_achievable_gain,1.0,,,,
+A1r,independent,block_homogeneity,0.0,,,1.0,
+A1r,independent,distinct_conventions,12,,,,100 successful runs
+A1r,independent,convention_entropy_bits,3.246075512330366,,,,
+A1r,independent,dominant_convention_share,0.18,0.1170022549894635,0.2666735838630073,,"(2,1)"
+A1r,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1r,independent,uniform_test:dominant share above uniform,,,,0.03199360127974405,
+A1r,independent,uniform_test:fewer distinct than uniform,,,,1.0,
+A1r,independent,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A1r,POOLED,converged,1,,,,stable from ep 936
+A1r,POOLED,stopped_early_share,0.8166666666666667,,,,median episodes 3744
+A1r,POOLED,success_rate,1.0,0.9873570287754538,0.9999999999999998,,300/300
+A1r,POOLED,mean_reward,1.0,1.0,1.0,,
+A1r,POOLED,share_of_achievable_gain,1.0,,,,
+A1r,POOLED,block_homogeneity,0.0,,,1.0,
+A1r,POOLED,distinct_conventions,12,,,,300 successful runs
+A1r,POOLED,convention_entropy_bits,3.2838469129459713,,,,
+A1r,POOLED,dominant_convention_share,0.21,0.1677218007333024,0.25961112257693425,,"(1,1)"
+A1r,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A1r,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A1r,POOLED,uniform_test:fewer distinct than uniform,,,,1.0,
+A1r,POOLED,family_share:tracking,1.0,0.9873570287754538,0.9999999999999998,,
+A1r,all,variant_rate_homogeneity,0.0,,,1.0,
+A1r,shared,crossplay_all:self,1.0,,,,
+A1r,shared,crossplay_all:cross,0.6190476190476191,,,,
+A1r,shared,crossplay_successful:self,1.0,,,,
+A1r,shared,crossplay_successful:cross,0.6190476190476191,,,,
+A1r,two_brain,crossplay_all:self,1.0,,,,
+A1r,two_brain,crossplay_all:cross,0.5214285714285715,,,,
+A1r,two_brain,crossplay_successful:self,1.0,,,,
+A1r,two_brain,crossplay_successful:cross,0.5214285714285715,,,,
+A1r,independent,crossplay_all:self,1.0,,,,
+A1r,independent,crossplay_all:cross,0.4666666666666667,,,,
+A1r,independent,crossplay_successful:self,1.0,,,,
+A1r,independent,crossplay_successful:cross,0.4666666666666667,,,,
+A6r,shared,converged,1,,,,stable from ep 9375
+A6r,shared,stopped_early_share,0.44,,,,median episodes 180000
+A6r,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A6r,shared,mean_reward,1.0,1.0,1.0,,
+A6r,shared,share_of_achievable_gain,1.0,,,,
+A6r,shared,block_homogeneity,0.0,,,1.0,
+A6r,shared,distinct_conventions,95,,,,100 successful runs
+A6r,shared,convention_entropy_bits,6.543856189774726,,,,
+A6r,shared,dominant_convention_share,0.02,0.00550196755016235,0.07001179072854388,,"(12,10,12,12)"
+A6r,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A6r,shared,uniform_test:dominant share above uniform,,,,0.10177964407118577,
+A6r,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A6r,shared,family_share:tracking,0.61,0.5120301704584073,0.6998312599360558,,
+A6r,shared,family_share:XOR-type,0.37,0.28182360534324524,0.4677947041905709,,
+A6r,shared,family_share:nonlinear,0.02,0.00550196755016235,0.07001179072854388,,
+A6r,two_brain,converged,1,,,,stable from ep 7500
+A6r,two_brain,stopped_early_share,0.64,,,,median episodes 124688
+A6r,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A6r,two_brain,mean_reward,1.0,1.0,1.0,,
+A6r,two_brain,share_of_achievable_gain,1.0,,,,
+A6r,two_brain,block_homogeneity,0.0,,,1.0,
+A6r,two_brain,distinct_conventions,92,,,,100 successful runs
+A6r,two_brain,convention_entropy_bits,6.4763073147530905,,,,
+A6r,two_brain,dominant_convention_share,0.03,0.010254524024038925,0.0845193642905276,,"(10,10,12,10)"
+A6r,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A6r,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A6r,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A6r,two_brain,family_share:tracking,0.62,0.5220975529551107,0.7090240074752127,,
+A6r,two_brain,family_share:XOR-type,0.3,0.2189488529493276,0.3958485463334666,,
+A6r,two_brain,family_share:nonlinear,0.08,0.041093461484380624,0.14998107700948735,,
+A6r,independent,converged,1,,,,stable from ep 7500
+A6r,independent,stopped_early_share,0.6,,,,median episodes 88125
+A6r,independent,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A6r,independent,mean_reward,1.0,1.0,1.0,,
+A6r,independent,share_of_achievable_gain,1.0,,,,
+A6r,independent,block_homogeneity,0.0,,,1.0,
+A6r,independent,distinct_conventions,97,,,,100 successful runs
+A6r,independent,convention_entropy_bits,6.583856189774724,,,,
+A6r,independent,dominant_convention_share,0.02,0.00550196755016235,0.07001179072854388,,"(5,12,12,12)"
+A6r,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A6r,independent,uniform_test:dominant share above uniform,,,,0.10177964407118577,
+A6r,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A6r,independent,family_share:tracking,0.7,0.6041514536665332,0.7810511470506724,,
+A6r,independent,family_share:nonlinear,0.17,0.10893566114059931,0.25548004767601123,,
+A6r,independent,family_share:XOR-type,0.13,0.07757167427240512,0.20980351440076428,,
+A6r,POOLED,converged,1,,,,stable from ep 9375
+A6r,POOLED,stopped_early_share,0.56,,,,median episodes 150938
+A6r,POOLED,success_rate,1.0,0.9873570287754538,0.9999999999999998,,300/300
+A6r,POOLED,mean_reward,1.0,1.0,1.0,,
+A6r,POOLED,share_of_achievable_gain,1.0,,,,
+A6r,POOLED,block_homogeneity,0.0,,,1.0,
+A6r,POOLED,distinct_conventions,245,,,,300 successful runs
+A6r,POOLED,convention_entropy_bits,7.831204648778733,,,,
+A6r,POOLED,dominant_convention_share,0.013333333333333334,0.005196961739358857,0.03377553025253262,,"(10,10,12,10)"
+A6r,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A6r,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A6r,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A6r,POOLED,family_share:tracking,0.6433333333333333,0.5876297656515226,0.6954125825974409,,
+A6r,POOLED,family_share:XOR-type,0.26666666666666666,0.21980599244000376,0.31942739413145094,,
+A6r,POOLED,family_share:nonlinear,0.09,0.06259022560547936,0.12777701079864834,,
+A6r,all,variant_rate_homogeneity,0.0,,,1.0,
+A6r,all,variant_family_homogeneity,24.848143350604484,,,0.0003999200159968006,
+A6r,shared,crossplay_all:self,1.0,,,,
+A6r,shared,crossplay_all:cross,0.493452380952381,,,,
+A6r,shared,crossplay_successful:self,1.0,,,,
+A6r,shared,crossplay_successful:cross,0.493452380952381,,,,
+A6r,two_brain,crossplay_all:self,1.0,,,,
+A6r,two_brain,crossplay_all:cross,0.5095238095238095,,,,
+A6r,two_brain,crossplay_successful:self,1.0,,,,
+A6r,two_brain,crossplay_successful:cross,0.5095238095238095,,,,
+A6r,independent,crossplay_all:self,1.0,,,,
+A6r,independent,crossplay_all:cross,0.4851190476190476,,,,
+A6r,independent,crossplay_successful:self,1.0,,,,
+A6r,independent,crossplay_successful:cross,0.4851190476190476,,,,
+A9,shared,converged,1,,,,stable from ep 1638
+A9,shared,stopped_early_share,1.0,,,,median episodes 6552
+A9,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A9,shared,mean_reward,1.0,1.0,1.0,,
+A9,shared,share_of_achievable_gain,1.0,,,,
+A9,shared,block_homogeneity,0.0,,,1.0,
+A9,shared,distinct_conventions,24,,,,100 successful runs
+A9,shared,convention_entropy_bits,3.512321309440389,,,,
+A9,shared,dominant_convention_share,0.26,0.18404698464748132,0.3537098944918718,,"(2,2,2)"
+A9,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A9,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A9,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A9,shared,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A9,two_brain,converged,1,,,,stable from ep 1638
+A9,two_brain,stopped_early_share,0.99,,,,median episodes 6552
+A9,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A9,two_brain,mean_reward,1.0,1.0,1.0,,
+A9,two_brain,share_of_achievable_gain,1.0,,,,
+A9,two_brain,block_homogeneity,0.0,,,1.0,
+A9,two_brain,distinct_conventions,20,,,,100 successful runs
+A9,two_brain,convention_entropy_bits,3.453653477770323,,,,
+A9,two_brain,dominant_convention_share,0.27,0.1926958414957634,0.36432116767944994,,"(2,2,2)"
+A9,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A9,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A9,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A9,two_brain,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A9,independent,converged,1,,,,stable from ep 1092
+A9,independent,stopped_early_share,0.93,,,,median episodes 6552
+A9,independent,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A9,independent,mean_reward,1.0,1.0,1.0,,
+A9,independent,share_of_achievable_gain,1.0,,,,
+A9,independent,block_homogeneity,0.0,,,1.0,
+A9,independent,distinct_conventions,40,,,,100 successful runs
+A9,independent,convention_entropy_bits,4.879499661215574,,,,
+A9,independent,dominant_convention_share,0.1,0.0552291370606751,0.17436566150491345,,"(2,2,2)"
+A9,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A9,independent,uniform_test:dominant share above uniform,,,,0.001999600079984003,
+A9,independent,uniform_test:fewer distinct than uniform,,,,0.003199360127974405,
+A9,independent,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A9,POOLED,converged,1,,,,stable from ep 1638
+A9,POOLED,stopped_early_share,0.9733333333333334,,,,median episodes 6552
+A9,POOLED,success_rate,1.0,0.9873570287754538,0.9999999999999998,,300/300
+A9,POOLED,mean_reward,1.0,1.0,1.0,,
+A9,POOLED,share_of_achievable_gain,1.0,,,,
+A9,POOLED,block_homogeneity,0.0,,,1.0,
+A9,POOLED,distinct_conventions,48,,,,300 successful runs
+A9,POOLED,convention_entropy_bits,4.30688162092631,,,,
+A9,POOLED,dominant_convention_share,0.21,0.1677218007333024,0.25961112257693425,,"(2,2,2)"
+A9,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A9,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A9,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A9,POOLED,family_share:tracking,1.0,0.9873570287754538,0.9999999999999998,,
+A9,all,variant_rate_homogeneity,0.0,,,1.0,
+A9,shared,crossplay_all:self,1.0,,,,
+A9,shared,crossplay_all:cross,0.4738095238095238,,,,
+A9,shared,crossplay_successful:self,1.0,,,,
+A9,shared,crossplay_successful:cross,0.4738095238095238,,,,
+A9,two_brain,crossplay_all:self,1.0,,,,
+A9,two_brain,crossplay_all:cross,0.49047619047619045,,,,
+A9,two_brain,crossplay_successful:self,1.0,,,,
+A9,two_brain,crossplay_successful:cross,0.49047619047619045,,,,
+A9,independent,crossplay_all:self,1.0,,,,
+A9,independent,crossplay_all:cross,0.5642857142857143,,,,
+A9,independent,crossplay_successful:self,1.0,,,,
+A9,independent,crossplay_successful:cross,0.5642857142857143,,,,
+A3r,shared,converged,1,,,,stable from ep 2811
+A3r,shared,stopped_early_share,0.6,,,,median episodes 75897
+A3r,shared,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A3r,shared,mean_reward,1.0,1.0,1.0,,
+A3r,shared,share_of_achievable_gain,1.0,,,,
+A3r,shared,block_homogeneity,0.0,,,1.0,
+A3r,shared,distinct_conventions,48,,,,100 successful runs
+A3r,shared,convention_entropy_bits,5.117114776113497,,,,
+A3r,shared,dominant_convention_share,0.13,0.07757167427240512,0.20980351440076428,,"(2,2,2,2)"
+A3r,shared,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3r,shared,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3r,shared,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3r,shared,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A3r,two_brain,converged,1,,,,stable from ep 2811
+A3r,two_brain,stopped_early_share,0.7,,,,median episodes 60436
+A3r,two_brain,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A3r,two_brain,mean_reward,1.0,1.0,1.0,,
+A3r,two_brain,share_of_achievable_gain,1.0,,,,
+A3r,two_brain,block_homogeneity,0.0,,,1.0,
+A3r,two_brain,distinct_conventions,47,,,,100 successful runs
+A3r,two_brain,convention_entropy_bits,4.972529350303642,,,,
+A3r,two_brain,dominant_convention_share,0.16,0.10095288488804782,0.24420269389270244,,"(1,1,1,1)"
+A3r,two_brain,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3r,two_brain,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3r,two_brain,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3r,two_brain,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A3r,independent,converged,1,,,,stable from ep 1874
+A3r,independent,stopped_early_share,0.85,,,,median episodes 15460
+A3r,independent,success_rate,1.0,0.9630065017930143,1.0,,100/100
+A3r,independent,mean_reward,1.0,1.0,1.0,,
+A3r,independent,share_of_achievable_gain,1.0,,,,
+A3r,independent,block_homogeneity,0.0,,,1.0,
+A3r,independent,distinct_conventions,61,,,,100 successful runs
+A3r,independent,convention_entropy_bits,5.703465189601649,,,,
+A3r,independent,dominant_convention_share,0.06,0.027786123963188192,0.1247681544589592,,"(2,1,2,1)"
+A3r,independent,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3r,independent,uniform_test:dominant share above uniform,,,,0.0009998000399920016,
+A3r,independent,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3r,independent,family_share:tracking,1.0,0.9630065017930143,1.0,,
+A3r,POOLED,converged,1,,,,stable from ep 2811
+A3r,POOLED,stopped_early_share,0.7166666666666667,,,,median episodes 44039
+A3r,POOLED,success_rate,1.0,0.9873570287754538,0.9999999999999998,,300/300
+A3r,POOLED,mean_reward,1.0,1.0,1.0,,
+A3r,POOLED,share_of_achievable_gain,1.0,,,,
+A3r,POOLED,block_homogeneity,0.0,,,1.0,
+A3r,POOLED,distinct_conventions,83,,,,300 successful runs
+A3r,POOLED,convention_entropy_bits,5.857281174188457,,,,
+A3r,POOLED,dominant_convention_share,0.08666666666666667,0.05982889751804311,0.12395595869424827,,"(1,1,1,1)"
+A3r,POOLED,uniform_test:entropy below uniform,,,,0.0005998800239952009,
+A3r,POOLED,uniform_test:dominant share above uniform,,,,0.0005998800239952009,
+A3r,POOLED,uniform_test:fewer distinct than uniform,,,,0.0005998800239952009,
+A3r,POOLED,family_share:tracking,1.0,0.9873570287754538,0.9999999999999998,,
+A3r,all,variant_rate_homogeneity,0.0,,,1.0,
+A3r,shared,crossplay_all:self,1.0,,,,
+A3r,shared,crossplay_all:cross,0.4523809523809524,,,,
+A3r,shared,crossplay_successful:self,1.0,,,,
+A3r,shared,crossplay_successful:cross,0.4523809523809524,,,,
+A3r,two_brain,crossplay_all:self,1.0,,,,
+A3r,two_brain,crossplay_all:cross,0.6214285714285714,,,,
+A3r,two_brain,crossplay_successful:self,1.0,,,,
+A3r,two_brain,crossplay_successful:cross,0.6214285714285714,,,,
+A3r,independent,crossplay_all:self,1.0,,,,
+A3r,independent,crossplay_all:cross,0.4738095238095238,,,,
+A3r,independent,crossplay_successful:self,1.0,,,,
+A3r,independent,crossplay_successful:cross,0.4738095238095238,,,,
+A3|A3r,shared,counterpart_success_fisher,0.0,,,1.0,
+A3|A3r,two_brain,counterpart_success_fisher,-0.040000000000000036,,,0.12124072137336078,
+A3|A3r,independent,counterpart_success_fisher,-0.040000000000000036,,,0.12124072137336078,
+A3|A3r,POOLED,counterpart_success_fisher,-0.026666666666666616,,,0.007451880437579484,
+A2|A9,shared,counterpart_success_fisher,-0.040000000000000036,,,0.12124072137336078,
+A2|A9,two_brain,counterpart_success_fisher,-0.08999999999999997,,,0.003236614900639977,
+A2|A9,independent,counterpart_success_fisher,-0.30000000000000004,,,1.4339102508873919e-10,
+A2|A9,POOLED,counterpart_success_fisher,-0.1433333333333333,,,4.4938410513354937e-14,
+A1|A1r,shared,counterpart_success_fisher,0.0,,,1.0,
+A1|A1r,two_brain,counterpart_success_fisher,0.0,,,1.0,
+A1|A1r,independent,counterpart_success_fisher,0.0,,,1.0,
+A1|A1r,POOLED,counterpart_success_fisher,0.0,,,1.0,
+A6|A6r,shared,counterpart_success_fisher,-0.15000000000000002,,,3.46341187129975e-05,
+A6|A6r,two_brain,counterpart_success_fisher,-0.18999999999999995,,,1.4845070643584069e-06,
+A6|A6r,independent,counterpart_success_fisher,-0.3535353535353535,,,6.131358311968906e-13,
+A6|A6r,POOLED,counterpart_success_fisher,-0.23076923076923073,,,1.7627675844293895e-23,
+A5|A8,shared,counterpart_success_fisher,0.0,,,1.0,
+A5|A8,two_brain,counterpart_success_fisher,0.0,,,1.0,
+A5|A8,independent,counterpart_success_fisher,-0.010000000000000009,,,1.0,
+A5|A8,POOLED,counterpart_success_fisher,-0.0033333333333332993,,,1.0,
+size_series,shared,success_trend_with_n,-0.1360323904477358,,,0.118376324735053,A4 A7
+size_series,two_brain,success_trend_with_n,-0.2580234232710699,,,0.0003999200159968006,A4 A7
+size_series,independent,success_trend_with_n,-0.269307435648329,,,0.0001999600079984003,A4 A7
+size_series,POOLED,success_trend_with_n,-0.22242649248554028,,,0.0001999600079984003,A4 A7
+family,shared,spearman:success rate~ratio rho,0.39524183416798386,,,0.22195560887822435,
+family,shared,spearman:success rate~edges m*n,-0.39667037879730893,,,0.21895620875824834,
+family,shared,spearman:success rate~policy-table entries,-0.3354818629190006,,,0.2709458108378324,
+family,shared,spearman:share of gain realised~ratio rho,0.4938708682189524,,,0.10797840431913618,
+family,shared,spearman:share of gain realised~edges m*n,-0.3361496084696808,,,0.2913417316536693,
+family,shared,spearman:share of gain realised~policy-table entries,-0.27682908932797246,,,0.3775244951009798,
+family,two_brain,spearman:success rate~ratio rho,0.6153787802410756,,,0.03839232153569286,
+family,two_brain,spearman:success rate~edges m*n,-0.37965132250693356,,,0.22495500899820037,
+family,two_brain,spearman:success rate~policy-table entries,-0.3440590110219086,,,0.275744851029794,
+family,two_brain,spearman:share of gain realised~ratio rho,0.7222717942053212,,,0.011597680463907219,
+family,two_brain,spearman:share of gain realised~edges m*n,-0.31988763289820626,,,0.3053389322135573,
+family,two_brain,spearman:share of gain realised~policy-table entries,-0.28581676075520207,,,0.3597280543891222,
+family,independent,spearman:success rate~ratio rho,0.6697429364449342,,,0.020195960807838434,
+family,independent,spearman:success rate~edges m*n,-0.3728867673428795,,,0.22635472905418916,
+family,independent,spearman:success rate~policy-table entries,-0.3312445902792077,,,0.28274345130973805,
+family,independent,spearman:share of gain realised~ratio rho,0.6809991202507315,,,0.022195560887822437,
+family,independent,spearman:share of gain realised~edges m*n,-0.31988763289820626,,,0.2891421715656869,
+family,independent,spearman:share of gain realised~policy-table entries,-0.2744598033742006,,,0.370125974805039,
+family,POOLED,spearman:success rate~ratio rho,0.6359743850275427,,,0.02979404119176165,
+family,POOLED,spearman:success rate~edges m*n,-0.43724285916855415,,,0.15316936612677465,
+family,POOLED,spearman:success rate~policy-table entries,-0.3880293771842147,,,0.20315936812637472,
+family,POOLED,spearman:share of gain realised~ratio rho,0.6809991202507315,,,0.019396120775844832,
+family,POOLED,spearman:share of gain realised~edges m*n,-0.31988763289820626,,,0.3089382123575285,
+family,POOLED,spearman:share of gain realised~policy-table entries,-0.2744598033742006,,,0.393121375724855,
